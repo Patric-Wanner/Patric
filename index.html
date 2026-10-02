@@ -2970,14 +2970,6 @@ const bars = [
     open:true, verified:false, beer:"",
     note:"Interaktiv dart."
   },
-  {
-    id:122, name:"O'Learys Malmö Entré", city:"Malmö",
-    lat:55.6074, lng:13.0253,
-    address:"Fredsgatan 12, 212 12 Malmö", boards:3, price:"150 kr/h", priceType:"bana",
-    type:"Bristoltavla", hours:"",
-    open:true, verified:false, beer:"",
-    note:"3 darttavlor. 2\u20136 spelare per tavla."
-  },
   // ── UMEÅ (fler) ──
   {
     id:123, name:"Mias Grill & Bar", city:"Umeå",
@@ -3016,7 +3008,7 @@ const bars = [
   },
   // ── BÅLSTA ──
   {
-    id:115, name:"Bowlroom", city:"Bålsta",
+    id:137, name:"Bowlroom", city:"Bålsta",
     lat:59.5665, lng:17.5272,
     address:"Centrumgränd 5, 746 32 Bålsta", boards:6, price:"50 kr", priceType:"bana",
     type:"Bristoltavla", hours:"Tis\u2013Ons 17\u201321, Tor 16\u201322, Fre 13\u201301, Lör 12\u201301, Sön 12\u201317, Mån Stängt",
@@ -3025,7 +3017,7 @@ const bars = [
   },
   // ── ÖREBRO (fler) ──
   {
-    id:116, name:"Strike & Co", city:"Örebro",
+    id:138, name:"Strike & Co", city:"Örebro",
     lat:59.2550, lng:15.1746,
     address:"Nastagatan 11, Örebro", boards:8, price:"", priceType:"bana",
     type:"Bristoltavla", hours:"Mån\u2013Ons 11\u201322, Tor 11\u201323, Fre\u2013Lör 11\u201301, Sön 11\u201320",
@@ -3047,14 +3039,6 @@ const bars = [
     type:"Bristol Autoscoring", hours:"",
     open:true, verified:false, beer:"65 kr",
     note:"2 Bristol Autoscoring-tavlor. Gratis spel."
-  },
-  {
-    id:129, name:"Fagens Irish Pub", city:"Malmö",
-    lat:55.6037, lng:13.0004,
-    address:"Per Weijersgatan 4, 211 34 Malmö", boards:0, price:"", priceType:"bana",
-    type:"Bristoltavla", hours:"Mån–Ons 16–00, Tor 16–01, Fre–Lör 14–02, Sön 13–23",
-    open:true, verified:false, beer:"",
-    note:"Irländsk pub & sportbar med dart."
   },
   {
     id:130, name:"Bakfickan", city:"Malmö",
@@ -3647,6 +3631,7 @@ function renderClubList() {
   if (activeCity !== 'alla') filtered = filtered.filter(c => c.city === activeCity);
 
   label.textContent = t('showingClubs')(filtered.length, clubs.length);
+  updateClubMarkers(filtered);
 
   if (filtered.length === 0) {
     list.innerHTML = `<div style="text-align:center;color:var(--muted);padding:2rem;font-size:0.9rem">${t('noMatchClubs')}</div>`;
@@ -3687,8 +3672,10 @@ function selectBar(id) {
 function filterBars() {
   if (activeListView === 'klubbar') { renderClubList(); return; }
   const q = document.getElementById('searchInput').value.toLowerCase();
+  // Matcha även klubbar som spelar på baren, så att t.ex. "Djurgården" hittar Memory Lane
   let data = bars.filter(b =>
-    b.name.toLowerCase().includes(q) || b.city.toLowerCase().includes(q)
+    b.name.toLowerCase().includes(q) || b.city.toLowerCase().includes(q) ||
+    clubs.some(c => c.barId === b.id && c.name.toLowerCase().includes(q))
   );
   if (activeCity !== 'alla') data = data.filter(b => b.city === activeCity);
   data = applyFilter(data);
@@ -3841,6 +3828,28 @@ function updateMarkers(data) {
       if (!layer.hasLayer(m)) layer.addLayer(m);
     } else {
       if (layer.hasLayer(m)) layer.removeLayer(m);
+    }
+  });
+}
+
+// I klubbvyn styrs markörerna av klubbfiltret, inte av barfiltren (Gratis, sök m.m.)
+function updateClubMarkers(data) {
+  const visibleBarIds = new Set(data.map(c => c.barId));
+  dualIds.forEach(id => {
+    const m = markers[id];
+    if (visibleBarIds.has(id)) {
+      if (!dualLayer.hasLayer(m)) dualLayer.addLayer(m);
+    } else {
+      if (dualLayer.hasLayer(m)) dualLayer.removeLayer(m);
+    }
+  });
+  const visibleClubIds = new Set(data.map(c => 'club-' + c.id));
+  clubOnlyIds.forEach(cid => {
+    const m = markers[cid];
+    if (visibleClubIds.has(cid)) {
+      if (!clubOnlyLayer.hasLayer(m)) clubOnlyLayer.addLayer(m);
+    } else {
+      if (clubOnlyLayer.hasLayer(m)) clubOnlyLayer.removeLayer(m);
     }
   });
 }
