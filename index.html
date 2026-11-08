@@ -776,9 +776,15 @@
     }
     .dart-marker:hover { transform: scale(1.15); }
 
+    /* Bar med klubb: gul bar-markör med en ring som är halvt gul, halvt grön */
     .dart-marker.dual {
-      background: linear-gradient(135deg, var(--accent) 50%, #4ade80 50%);
-      box-shadow: 0 4px 16px rgba(74,222,128,0.3);
+      border: 4px solid transparent;
+      padding: 2px;
+      background:
+        linear-gradient(var(--accent), var(--accent)) content-box,
+        linear-gradient(var(--marker-ring), var(--marker-ring)) padding-box,
+        conic-gradient(from 225deg, var(--accent) 0 50%, var(--success) 0) border-box;
+      box-shadow: 0 0 0 1.5px var(--marker-ring), 0 4px 16px rgba(74,222,128,0.35);
     }
     .club-marker {
       width: 36px; height: 36px; border-radius: 50%;
@@ -2149,7 +2155,7 @@ const bars = [
     lat:57.6572, lng:11.9324,
     address:"Radiovägen 1, Västra Frölunda", boards:3, price:"Gratis (med egna pilar)",
     type:"Bristoltavla", hours:"Kontakta restaurangen",
-    open:true, verified:true,
+    open:true, verified:true, beer:"64 kr",
     note:"3 st Target Tor-tavlor. Gratis att kasta om du har egna pilar. Pilar kan lånas i baren annars. Eget dartlag – fråga om du får vara med! OBS: Ligger i Västra Frölunda, ca 8 km från centrum."
   },
   // ── MALMÖ ──
@@ -3055,10 +3061,10 @@ const bars = [
     address:"Bondegatan 25, 116 33 Stockholm", boards:4, price:"50 kr/bana", priceType:"bana",
     type:"Bristoltavla", hours:"Mån-Tis 15-23, Ons-Fre 15-01, Lör 13-01, Sön 13-23",
     open:true, verified:false, beer:"59 kr",
-    note:"4 bristoltavlor i SoFo på Södermalm."
+    note:"4 bristoltavlor i SoFo på Södermalm. Obs: klinkergolv och smal dartmatta (ca 60 cm) – pilar som studsar utanför mattan kan få spetsarna förstörda."
   },
   {
-    id:132, name:"Pikckla – Stockholm Dartarena", city:"Stockholm",
+    id:132, name:"Pickla – Stockholm Dartarena", city:"Stockholm",
     lat:59.3574, lng:17.9816,
     address:"Svetsarvägen 22", boards:19, price:"Gratis", priceType:"gratis",
     type:"Bristoltavla", hours:"Mån-Fre 10-22, Lör-Sön 10-18",
@@ -3100,6 +3106,103 @@ const bars = [
     type:"Bristoltavla", hours:"Onsdag 18-21",
     open:true, verified:false, beer:"",
     note:"6 bristoltavlor. Tibro Dartsällskap spelar onsdagar 18-21."
+  },
+  // ── KARLSKOGA ──
+  {
+    id:139, name:"Terassen", city:"Karlskoga",
+    lat:59.326, lng:14.5154,
+    address:"Centralplan 7, Karlskoga", boards:8, price:"20 kr/pers", priceType:"person",
+    type:"Bristoltavla", hours:"Mån–Sön 15–23",
+    open:true, verified:false, beer:"54 kr",
+    note:"8 bristoltavlor. Terassen Dart Klubb spelar här tisdagar 17:30–21:30."
+  },
+  // ── MALMÖ ──
+  {
+    id:140, name:"Rockbiljard", city:"Malmö",
+    lat:55.595, lng:13.0096,
+    address:"Monbijougatan 15, Malmö", boards:4, price:"", priceType:"bana",
+    type:"Bristoltavla", hours:"",
+    open:true, verified:false, beer:"",
+    note:"4 bristoltavlor. Biljard- och shuffleboardhall på Möllevången."
+  },
+  {
+    id:141, name:"Drumbar", city:"Malmö",
+    lat:55.6048, lng:12.9987,
+    address:"Lilla Torg 9, Malmö", boards:2, price:"", priceType:"bana",
+    type:"Bristoltavla", hours:"",
+    open:true, verified:false, beer:"",
+    note:"2 bristoltavlor. Vid Lilla Torg."
+  },
+  // ── VALLENTUNA ──
+  {
+    id:142, name:"Gästis Kök & Bar", city:"Vallentuna",
+    lat:59.5339, lng:18.0783,
+    address:"Tuna Torg 5, 186 31 Vallentuna", boards:5, price:"90 kr/bana", priceType:"bana",
+    type:"Bristoltavla", hours:"Mån–Sön 12–22, Fre 09–03, Lör 12–03",
+    open:true, verified:false, beer:"60 kr",
+    note:"5 bristoltavlor."
+  },
+  // ── LULEÅ ──
+  {
+    id:143, name:"O'Learys Luleå", city:"Luleå",
+    lat:65.5805, lng:22.1417,
+    address:"Västra Varvsgatan 25, Luleå", boards:1, price:"200 kr/tim", priceType:"bana",
+    type:"Bristol Autoscoring", hours:"Tis–Tor 16–23, Fre–Lör 16–03, Sön–Mån stängt",
+    open:true, verified:false, beer:"89 kr",
+    note:"1 Bristol-tavla med autoscoring."
+  },
+  {
+    id:144, name:"The Corner", city:"Luleå",
+    lat:65.5834, lng:22.1503,
+    address:"Köpmangatan 31, Luleå", boards:1, price:"300 kr/1 h 55 min", priceType:"bana",
+    type:"Bristol Autoscoring", hours:"Mån 16–23, Tis & Tor 16–24, Ons 16–21, Fre 16–03, Lör 12–03, Sön 12–21",
+    open:true, verified:false, beer:"",
+    note:"1 Bristol-tavla med autoscoring."
+  },
+  // ── LANDVETTER ──
+  {
+    id:145, name:"Landvetter Inomhusgolf", city:"Landvetter",
+    lat:57.686, lng:12.2281,
+    address:"Ullbergsvägen 2, Landvetter", boards:4, price:"80 kr/bana", priceType:"bana",
+    type:"Bristoltavla", hours:"Mån–Sön 06–00",
+    open:true, verified:false, beer:"",
+    note:"4 bristoltavlor."
+  },
+  // ── TRANÅS ──
+  {
+    id:146, name:"Joachim Karlsson Bowling", city:"Tranås",
+    lat:58.0319, lng:14.9894,
+    address:"Frejavägen 2, Tranås", boards:2, price:"Kontakta stället", priceType:"bana",
+    type:"Bristol Autoscoring", hours:"",
+    open:true, verified:false, beer:"70 kr",
+    note:"2 Bristol-tavlor med autoscoring."
+  },
+  // ── KINNA ──
+  {
+    id:147, name:"Bistro Porta", city:"Kinna",
+    lat:57.5097, lng:12.6857,
+    address:"Mor Kerstins väg 2, 511 54 Kinna", boards:2, price:"100 kr/bana", priceType:"bana",
+    type:"Bristoltavla", hours:"Ons–Tor 10–22, Fre–Lör 10–01",
+    open:true, verified:false, beer:"89 kr",
+    note:"2 bristoltavlor."
+  },
+  // ── TRELLEBORG ──
+  {
+    id:148, name:"Pingvin Rugby Club", city:"Trelleborg",
+    lat:55.375, lng:13.1902,
+    address:"Salixvägen, Trelleborg", boards:3, price:"Gratis", priceType:"gratis",
+    type:"Bristoltavla", hours:"",
+    open:true, verified:false, beer:"50 kr",
+    note:"3 bristoltavlor. Gratis spel."
+  },
+  // ── VÄRNAMO ──
+  {
+    id:149, name:"O'Learys Värnamo", city:"Värnamo",
+    lat:57.1855, lng:14.0398,
+    address:"Storgatsbacken 12, Värnamo", boards:2, price:"200 kr/bana", priceType:"bana",
+    type:"Bristol Autoscoring", hours:"Tis–Tor 17–23, Fre 15–01:30, Lör 15–02:30",
+    open:true, verified:false, beer:"74 kr (50 cl)",
+    note:"2 Bristol-tavlor med autoscoring."
   },
 
 ];
@@ -3175,7 +3278,7 @@ const clubs = [
   },
   {
     id:12, name:"Umeå Dart Club", city:"Umeå",
-    barId:null, lat:63.8292, lng:20.2676, boards:4,
+    barId:123, boards:4,
     day:"Tisdag & Lördag", time:"16:00\u201322:00", price:"300 kr/år",
     social:"https://www.facebook.com/umeadartclub", web:"", phone:"", note:"Järnvägstorget, Umeå. Medlemskap 300 kr/år."
   },
@@ -3226,6 +3329,30 @@ const clubs = [
     barId:null, lat:58.3353, lng:12.6824, boards:6,
     day:"Tisdag", time:"Tisdag 17-21", price:"100 kr/gång",
     social:"", web:"", phone:"", note:"Storgatan 1, Grästorp. 6 tavlor. Sök 'Grästorps RC / G-Town Dart' på Facebook."
+  },
+  {
+    id:21, name:"Terassen Dart Klubb", city:"Karlskoga",
+    barId:139, boards:8,
+    day:"Tisdag", time:"17:30–21:30", price:"20 kr/gång",
+    social:"https://www.facebook.com/profile.php?id=61563586573390", web:"", phone:"070-261 35 77", note:"Spelar på Terassen, Centralplan 7, Karlskoga."
+  },
+  {
+    id:22, name:"Östersunds Dartklubb", city:"Östersund",
+    barId:null, lat:63.1764, lng:14.6337, boards:4,
+    day:"Torsdag", time:"18:00–22:00", price:"50 kr/gång",
+    social:"", web:"https://www.laget.se/OstersundsDartklubb", phone:"073-915 32 56", note:"Köpmangatan 42B, Östersund. 4 tavlor. 50 kr/gång."
+  },
+  {
+    id:23, name:"Katrineholm Griffins", city:"Katrineholm",
+    barId:null, lat:58.9985, lng:16.2111, boards:6,
+    day:"Tisdag", time:"Tisdag", price:"Gratis",
+    social:"https://www.facebook.com/share/18uaQgTCcy/", web:"https://www.svenskalag.se/kag-dart", phone:"073-802 03 88", note:"Bryggaregatan 9, Katrineholm. 6 tavlor. Gratis spel."
+  },
+  {
+    id:24, name:"Gyllene Pilen Carlshamn", city:"Karlshamn",
+    barId:null, lat:56.1889, lng:14.7485, boards:4,
+    day:"Lördag & Söndag", time:"Lör 13–17, Sön 13–17", price:"Gratis",
+    social:"", web:"", phone:"072-889 67 16", note:"Parkvägen 33, Mörrum. 4 tavlor. Gratis spel. Sök 'Gyllene Pilen Carlshamn' på Facebook."
   },
 ];
 
