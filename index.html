@@ -3474,7 +3474,7 @@ function initMap() {
     return L.layerGroup([
       L.tileLayer(base + 'Base/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles © <a href="https://www.esri.com/">Esri</a> © <a href="https://osm.org/">OSM</a>',
-        maxZoom: 20, maxNativeZoom: 16, className: cls
+        maxZoom: 20, maxNativeZoom: 16, className: cls, detectRetina: true   // skarpa ytor och vägar på mobilskärmar
       }),
       L.tileLayer(base + 'Reference/MapServer/tile/{z}/{y}/{x}', {
         maxZoom: 20, maxNativeZoom: 16, className: cls && cls + '-ref'
