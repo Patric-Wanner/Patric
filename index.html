@@ -1298,6 +1298,21 @@
     #scorerOverlay .setup-cell, #scorerOverlay .player-card { border-radius: 16px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
     :root[data-theme="light"] #scorerOverlay .setup-cell, :root[data-theme="light"] #scorerOverlay .player-card, :root[data-theme="light"] #scorerOverlay .dart-num, :root[data-theme="light"] #scorerOverlay .setup-opt, :root[data-theme="light"] #scorerOverlay .mode-btn { box-shadow: 0 2px 8px rgba(20,24,30,.07); }
     #scorerOverlay .mode-btn.active { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+    /* Formulären i glas: suddig karta bakom, frostad ruta, halvgenomskinliga fält */
+    .modal-overlay, .edit-modal { background: color-mix(in srgb, var(--bg) 45%, transparent) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .modal, .edit-modal-box { background: color-mix(in srgb, #1c1f23 62%, transparent) !important; backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx);
+      border: 1px solid var(--glass-line) !important; border-radius: 20px !important; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent), 0 24px 60px rgba(0,0,0,.4) !important;
+      --surface2: color-mix(in srgb, var(--text) 7%, transparent); --surface3: color-mix(in srgb, var(--text) 15%, transparent); --border: var(--glass-line); }
+    :root[data-theme="light"] .modal, :root[data-theme="light"] .edit-modal-box { background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,255,255,.55)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 24px 60px rgba(20,24,30,.25) !important;
+      --surface2: rgba(255,255,255,.55); --surface3: rgba(255,255,255,.9); --border: rgba(26,28,31,.14); }
+    .modal input, .modal select, .modal textarea, .edit-modal-box input, .edit-modal-box textarea, .club-day-time { border-radius: 12px !important; }
+    .modal textarea, .edit-modal-box textarea { font-family: var(--font-body); }
+    .modal select option { background: #24272c; color: #f0f0f0; }
+    :root[data-theme="light"] .modal select option { background: #ffffff; color: #1a1c1f; }
+    .form-tabs { border-radius: 999px; padding: 3px; gap: 3px; background: var(--surface2); }
+    .form-tab { border: 0 !important; border-radius: 999px; background: transparent; }
+    .form-tab.active { background: color-mix(in srgb, var(--accent) 80%, transparent); }
+    .btn-submit, .edit-modal-submit { border-radius: 999px !important; }
     /* Större kryss på popupen, lätt att träffa med tummen */
     .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font-size: 24px; line-height: 40px; color: var(--muted); }
     @media (max-width: 700px) { .leaflet-popup-content-wrapper { max-height: calc(100dvh - 150px); overflow-y: auto; } .leaflet-popup-content { margin: 14px 16px; } }
