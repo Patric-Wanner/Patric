@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -62,12 +62,12 @@
       color-scheme: dark;
 
       /* Ytor */
-      --bg: #0d0d0f;
-      --surface: #16161a;
-      --surface2: #1e1e24;
-      --surface3: #26262e;
-      --overlay-bg: rgba(13,13,15,0.9);
-      --header-bg: rgba(13,13,15,0.92);
+      --bg: #15171a;
+      --surface: #1c1f23;
+      --surface2: #24272c;
+      --surface3: #2d3137;
+      --overlay-bg: rgba(21,23,26,0.9);
+      --header-bg: rgba(21,23,26,0.92);
 
       /* Text */
       --text: #f0f0f0;
@@ -75,20 +75,24 @@
       --text-3: #85858c;
 
       /* Accenter */
-      --accent: #e8ff47;
-      --accent-ink: #0d0d0f;
-      --accent-text: #e8ff47;
+      --accent: #7b1e2b;
+      --accent-ink: #f6efe6;
+      --accent-text: #efe6dc;
       --accent2: #ff4757;
       --success: #4ade80;
       --success-text: #4ade80;
       --info-text: #7dd3fc;
-      --marker-ring: #0d0d0f;
+      --marker-ring: #efe6dc;
 
       /* Linjer */
       --border: rgba(255,255,255,0.08);
       --border-strong: rgba(255,255,255,0.18);
 
       /* Typografi */
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --display-weight: 700;
+      --display-case: uppercase;
       --fs-xs: 0.72rem;
       --fs-sm: 0.8rem;
       --fs-base: 0.9rem;
@@ -115,17 +119,18 @@
 
     :root[data-theme="light"] {
       color-scheme: light;
-      --bg: #f6f6f4;
+      --bg: #f3f4f5;
       --surface: #ffffff;
-      --surface2: #f0f0ed;
-      --surface3: #e4e4e0;
+      --surface2: #eceef0;
+      --surface3: #dfe2e6;
       --overlay-bg: rgba(255,255,255,0.92);
-      --header-bg: rgba(246,246,244,0.92);
-      --text: #17171a;
-      --muted: #54545c;
-      --text-3: #74747c;
-      --accent-ink: #1a1d00;
-      --accent-text: #5f6b00;
+      --header-bg: rgba(243,244,245,0.92);
+      --text: #1a1c1f;
+      --muted: #50555c;
+      --text-3: #6b7078;
+      --accent: #6e1a26;
+      --accent-ink: #ffffff;
+      --accent-text: #6e1a26;
       --success-text: #15803d;
       --info-text: #0369a1;
       --marker-ring: #ffffff;
@@ -140,10 +145,10 @@
     /* Synlig fokusmarkering - webblasarens standardring ar osynlig pa morkt tema */
     :focus-visible {
       outline: none;
-      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+      box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-text);
       border-radius: var(--r-sm);
     }
-    .leaflet-container :focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+    .leaflet-container :focus-visible { box-shadow: 0 0 0 3px var(--accent-text); }
 
     button { font: inherit; color: inherit; user-select: none; }
     button, [role="button"], input, select, textarea, a {
@@ -170,7 +175,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       min-height: 100dvh;
       overflow-x: hidden;
     }
@@ -203,7 +208,7 @@
     }
 
     .logo-text {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 1.8rem;
       letter-spacing: 0.05em;
       color: var(--accent-text);
@@ -225,7 +230,7 @@
       border: none;
       padding: 8px 18px;
       border-radius: 6px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
@@ -267,7 +272,7 @@
       border-radius: 8px;
       padding: 10px 16px 10px 40px;
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.2s;
@@ -412,7 +417,7 @@
       transition: transform 0.2s;
     }
     .bar-card:hover, .bar-card.active {
-      border-color: rgba(232,255,71,0.3);
+      border-color: color-mix(in srgb, var(--accent) 30%, transparent);
       transform: translateX(2px);
     }
     .bar-card:hover::before, .bar-card.active::before {
@@ -623,7 +628,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 20px rgba(232,255,71,0.3);
+      box-shadow: var(--shadow-1);
       transition: all 0.2s;
     }
     .btn-locate:hover { transform: scale(1.08); }
@@ -670,7 +675,7 @@
       align-items: center;
     }
     .stat-num {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 1.3rem;
       color: var(--accent-text);
       line-height: 1;
@@ -706,7 +711,7 @@
       position: relative;
     }
     .modal h2 {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 1.8rem;
       color: var(--accent-text);
       margin-bottom: 1.25rem;
@@ -728,7 +733,7 @@
       border-radius: 8px;
       padding: 9px 14px;
       color: var(--text);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.9rem;
       outline: none;
     }
@@ -744,7 +749,7 @@
       border: none;
       border-radius: 8px;
       padding: 11px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-weight: 700;
       font-size: 0.95rem;
       cursor: pointer;
@@ -771,7 +776,7 @@
       align-items: center;
       justify-content: center;
       font-size: 16px;
-      box-shadow: 0 4px 16px rgba(232,255,71,0.4);
+      box-shadow: var(--shadow-1);
       transition: transform 0.2s;
     }
     .dart-marker:hover { transform: scale(1.15); }
@@ -801,7 +806,7 @@
 
     /* Sidebar list toggle */
     .list-toggle { display: flex; gap: 0; border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
-    .list-toggle-btn { flex: 1; padding: 8px; text-align: center; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 0.8rem; font-weight: 600; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .list-toggle-btn { flex: 1; padding: 8px; text-align: center; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 0.8rem; font-weight: 600; font-family: var(--font-body); transition: all 0.2s; }
     .list-toggle-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     /* Club days grid */
@@ -810,12 +815,12 @@
     .club-day-row input[type="checkbox"] { accent-color: var(--success); width: 18px; height: 18px; cursor: pointer; margin: 0; }
     .club-day-row label { cursor: pointer; }
     .club-day-row input[type="checkbox"]:checked + label { color: var(--text); font-weight: 600; }
-    .club-day-time { padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.82rem; font-family: 'DM Sans', sans-serif; transition: opacity 0.2s; width: 100%; box-sizing: border-box; }
+    .club-day-time { padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.82rem; font-family: var(--font-body); transition: opacity 0.2s; width: 100%; box-sizing: border-box; }
     .club-day-time:disabled { opacity: 0.3; }
 
     /* Form tabs */
     .form-tabs { display: flex; gap: 0; border-radius: 8px; overflow: hidden; margin-bottom: 1.2rem; }
-    .form-tab { flex: 1; padding: 10px; text-align: center; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+    .form-tab { flex: 1; padding: 10px; text-align: center; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 0.85rem; font-weight: 600; font-family: var(--font-body); transition: all 0.2s; }
     .form-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     /* MOBILE */
@@ -875,11 +880,11 @@
         border: none;
         padding: 7px 18px;
         border-radius: 50px;
-        font-family: 'Bebas Neue', sans-serif;
+        font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
         font-size: 0.9rem;
         letter-spacing: 1px;
         cursor: pointer;
-        box-shadow: 0 4px 20px rgba(232,255,71,0.3);
+        box-shadow: var(--shadow-1);
       }
       .mobile-bar-toggle.hidden { display: none !important; }
 
@@ -978,17 +983,17 @@
       padding: 8px 20px;
       border-radius: 7px;
       cursor: pointer;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.95rem;
       font-weight: 600;
       transition: all 0.15s;
     }
     .mode-btn.active {
       background: var(--accent);
-      color: #0d0d0f;
+      color:var(--accent-ink);
       border-color: var(--accent);
     }
-    .mode-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent); }
+    .mode-btn:hover:not(.active) { border-color: var(--accent); color: var(--accent-text); }
 
     .player-card {
       background: var(--surface2);
@@ -1002,16 +1007,16 @@
     }
     .player-card.active-player {
       border-color: var(--accent);
-      background: rgba(232,255,71,0.05);
+      background: color-mix(in srgb, var(--accent) 5%, transparent);
     }
     .player-card.winner-card {
       border-color: #ffd700;
       background: rgba(255,215,0,0.07);
     }
     .player-score {
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 2.4rem;
-      color: var(--accent);
+      color: var(--accent-text);
       line-height: 1;
     }
     .player-name-label {
@@ -1028,7 +1033,7 @@
       color: var(--muted);
     }
     .turn-arrow {
-      color: var(--accent);
+      color: var(--accent-text);
       font-size: 1.1rem;
       margin-right: 0.5rem;
     }
@@ -1039,13 +1044,13 @@
       border: none;
       color: var(--muted);
       padding: 12px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s;
     }
-    .setup-tab.active { background: #2a3a2a; color: var(--text); }
+    .setup-tab.active { background: var(--surface3); color: var(--text); }
     .setup-tab:hover:not(.active) { color: var(--text); }
 
     .setup-cell {
@@ -1083,7 +1088,7 @@
       color: var(--muted);
       padding: 12px 8px;
       border-radius: 6px;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 1.1rem;
       cursor: pointer;
       transition: all 0.15s;
@@ -1092,7 +1097,7 @@
       align-items: center;
       justify-content: center;
     }
-    .setup-opt.active { background: #2a3a2a; color: var(--text); border-color: #4a6a4a; }
+    .setup-opt.active { background: var(--surface3); color: var(--text); border-color: var(--border-strong); }
     .setup-opt:hover:not(.active) { border-color: var(--muted); color: var(--text); }
 
     .toggle-switch {
@@ -1153,7 +1158,7 @@
       border: none;
       color: var(--muted);
       padding: 10px 4px 6px;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -1165,14 +1170,14 @@
       -webkit-tap-highlight-color: transparent;
     }
     .multi-tab:hover { color: var(--text); }
-    .multi-tab.active-tab { color: var(--text); background: #22222a; }
+    .multi-tab.active-tab { color: var(--text); background: var(--surface2); }
 
     .dart-num {
       background: var(--surface2);
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 1.3rem;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       padding: 12px 4px;
       border-radius: 6px;
       cursor: pointer;
@@ -1183,15 +1188,15 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .dart-num:hover { background: #2a2a34; }
-    .dart-num:active { background: var(--accent); color: #0d0d0f; }
+    .dart-num:hover { background: var(--surface3); }
+    .dart-num:active { background: var(--accent); color:var(--accent-ink); }
 
     .dart-val {
       font-size: 0.7rem;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-left: 2px;
       vertical-align: super;
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--font-body);
       font-weight: 600;
     }
 
@@ -1204,7 +1209,7 @@
       border-radius: 6px;
       min-width: 60px;
       padding: 4px 10px;
-      font-family: 'Bebas Neue', sans-serif;
+      font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);
       font-size: 1rem;
       color: var(--muted);
       text-align: center;
@@ -1212,7 +1217,7 @@
     .dart-slot.filled {
       border-color: var(--accent);
       color: var(--text);
-      background: rgba(232,255,71,0.06);
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
     }
   </style>
 </head>
@@ -1264,21 +1269,21 @@
   <a href="/" class="logo" style="text-decoration:none;color:inherit;cursor:pointer" onclick="map.setView([56.9,12.8],7);closeMobileSidebar();map.closePopup();return false;">
     <svg class="logo-icon" viewBox="-2 -6 54 50" fill="none">
       <!-- Map pin -->
-      <path d="M16 2C8.8 2 3 7.8 3 15c0 9 13 22 13 22s13-13 13-22c0-7.2-5.8-13-13-13z" fill="none" stroke="#e8ff47" stroke-width="2"/>
+      <path d="M16 2C8.8 2 3 7.8 3 15c0 9 13 22 13 22s13-13 13-22c0-7.2-5.8-13-13-13z" fill="none" stroke="currentColor" stroke-width="2"/>
       <!-- Pin hole (target) -->
-      <circle cx="16" cy="15" r="4.5" fill="none" stroke="#e8ff47" stroke-width="1.5"/>
-      <circle cx="16" cy="15" r="1.5" fill="#e8ff47"/>
+      <circle cx="16" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="16" cy="15" r="1.5" fill="currentColor"/>
       <!-- Dart — realistic silhouette, angled 30° from top-right towards pin center -->
       <g transform="translate(17.5,13.5) rotate(-35) scale(1.4)">
         <!-- Tip (needle) -->
-        <polygon points="0,0 3,-0.5 3,0.5" fill="#e8ff47"/>
+        <polygon points="0,0 3,-0.5 3,0.5" fill="currentColor"/>
         <!-- Barrel (thick tapered body) -->
-        <path d="M3,-1.2 L10,-1.5 L10,1.5 L3,1.2 Z" fill="#e8ff47"/>
+        <path d="M3,-1.2 L10,-1.5 L10,1.5 L3,1.2 Z" fill="currentColor"/>
         <!-- Shaft (thin) -->
-        <rect x="10" y="-0.6" width="7" height="1.2" fill="#e8ff47" rx="0.3"/>
+        <rect x="10" y="-0.6" width="7" height="1.2" fill="currentColor" rx="0.3"/>
         <!-- Flight (fins) -->
-        <path d="M17,-0.5 L22,-4.5 L22,-0.3 Z" fill="#e8ff47"/>
-        <path d="M17,0.5 L22,4.5 L22,0.3 Z" fill="#e8ff47"/>
+        <path d="M17,-0.5 L22,-4.5 L22,-0.3 Z" fill="currentColor"/>
+        <path d="M17,0.5 L22,4.5 L22,0.3 Z" fill="currentColor"/>
       </g>
     </svg>
     <span class="logo-text">DART<span>kartan</span></span>
@@ -1468,7 +1473,7 @@
 </div>
 
 <!-- SCORER MODAL -->
-<div id="scorerOverlay" style="display:none;position:fixed;inset:0;z-index:2000;background:radial-gradient(ellipse at 50% 0%, #1a1f1a 0%, #0d0d0f 50%, #0a0a0c 100%);overflow-y:auto">
+<div id="scorerOverlay" style="display:none;position:fixed;inset:0;z-index:2000;background:radial-gradient(ellipse at 50% 0%, #24272c 0%, #15171a 50%, #101113 100%);overflow-y:auto">
   <div style="max-width:660px;width:92%;margin:0 auto;padding:1.5rem 0 3rem;position:relative" id="scorerModal">
     <button onclick="closeScorer()" style="position:fixed;top:1rem;right:1.5rem;z-index:2001;background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--muted);width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);transition:all 0.2s" onmouseover="this.style.color='var(--text)';this.style.background='rgba(255,255,255,0.15)'" onmouseout="this.style.color='var(--muted)';this.style.background='rgba(255,255,255,0.08)'">✕</button>
 
@@ -1488,14 +1493,14 @@
         <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:start">
           <!-- Team 1 -->
           <div style="text-align:center">
-            <button type="button" id="team1Name" onclick="renameTeam(1)" aria-label="Byt namn pa lag 1" style="display:block;width:100%;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--accent-text);letter-spacing:0.04em;margin-bottom:0.7rem;cursor:pointer;background:rgba(232,255,71,0.08);border:1px solid rgba(232,255,71,0.25);border-radius:6px;padding:8px 12px;transition:all 0.15s" onmouseover="this.style.background='rgba(232,255,71,0.15)'" onmouseout="this.style.background='rgba(232,255,71,0.08)'" title="Klicka för att byta namn">Team 1</button>
+            <button type="button" id="team1Name" onclick="renameTeam(1)" aria-label="Byt namn pa lag 1" style="display:block;width:100%;font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:1rem;color:var(--accent-text);letter-spacing:0.04em;margin-bottom:0.7rem;cursor:pointer;background:color-mix(in srgb, var(--accent) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent) 25%, transparent);border-radius:6px;padding:8px 12px;transition:all 0.15s" onmouseover="this.style.background='color-mix(in srgb, var(--accent) 15%, transparent)'" onmouseout="this.style.background='color-mix(in srgb, var(--accent) 8%, transparent)'" title="Klicka för att byta namn">Team 1</button>
             <div id="team1Avatars" style="display:flex;align-items:flex-start;justify-content:center;gap:0.6rem;flex-wrap:wrap"></div>
           </div>
           <!-- Divider -->
           <div style="width:1px;background:var(--border);min-height:80px;margin:1.5rem 1rem 0"></div>
           <!-- Team 2 -->
           <div style="text-align:center">
-            <button type="button" id="team2Name" onclick="renameTeam(2)" aria-label="Byt namn pa lag 2" style="display:block;width:100%;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--accent2);letter-spacing:0.04em;margin-bottom:0.7rem;cursor:pointer;background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.25);border-radius:6px;padding:8px 12px;transition:all 0.15s" onmouseover="this.style.background='rgba(255,71,87,0.15)'" onmouseout="this.style.background='rgba(255,71,87,0.08)'" title="Klicka för att byta namn">Team 2</button>
+            <button type="button" id="team2Name" onclick="renameTeam(2)" aria-label="Byt namn pa lag 2" style="display:block;width:100%;font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:1rem;color:var(--accent2);letter-spacing:0.04em;margin-bottom:0.7rem;cursor:pointer;background:color-mix(in srgb, var(--accent2) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent2) 25%, transparent);border-radius:6px;padding:8px 12px;transition:all 0.15s" onmouseover="this.style.background='color-mix(in srgb, var(--accent2) 15%, transparent)'" onmouseout="this.style.background='color-mix(in srgb, var(--accent2) 8%, transparent)'" title="Klicka för att byta namn">Team 2</button>
             <div id="team2Avatars" style="display:flex;align-items:flex-start;justify-content:center;gap:0.6rem;flex-wrap:wrap"></div>
           </div>
         </div>
@@ -1503,7 +1508,7 @@
 
       <!-- Spelinställningar -->
       <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem">
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:0.04em">SPELINSTÄLLNINGAR</span>
+        <span style="font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:1.2rem;letter-spacing:0.04em">SPELINSTÄLLNINGAR</span>
       </div>
 
       <!-- Legs -->
@@ -1516,7 +1521,7 @@
           <div class="setup-cell"><div class="setup-cell-label" id="legsModeLabel" style="font-size:0.85rem">Bäst av</div></div>
           <div style="display:flex;flex-direction:column;gap:0">
             <button onclick="adjustLegs(1)" class="spinner-btn" style="border-radius:0;padding:6px 16px;font-size:0.8rem">&#9650;</button>
-            <div style="background:var(--accent);color:#0d0d0f;font-family:'Bebas Neue',sans-serif;font-size:2rem;display:flex;align-items:center;justify-content:center;min-width:52px;padding:4px 0" id="legsVal">1</div>
+            <div style="background:var(--accent);color:var(--accent-ink);font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:2rem;display:flex;align-items:center;justify-content:center;min-width:52px;padding:4px 0" id="legsVal">1</div>
             <button onclick="adjustLegs(-1)" class="spinner-btn" style="border-radius:0;padding:6px 16px;font-size:0.8rem">&#9660;</button>
           </div>
           <div class="setup-cell"><div class="setup-cell-label" style="font-size:0.85rem">Legs</div></div>
@@ -1533,7 +1538,7 @@
           <div class="setup-cell"><div class="setup-cell-label" id="setsModeLabel" style="font-size:0.85rem">Först till</div></div>
           <div style="display:flex;flex-direction:column;gap:0">
             <button onclick="adjustSets(1)" class="spinner-btn" style="border-radius:0;padding:6px 16px;font-size:0.8rem">&#9650;</button>
-            <div style="background:var(--accent);color:#0d0d0f;font-family:'Bebas Neue',sans-serif;font-size:2rem;display:flex;align-items:center;justify-content:center;min-width:52px;padding:4px 0" id="setsVal">1</div>
+            <div style="background:var(--accent);color:var(--accent-ink);font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:2rem;display:flex;align-items:center;justify-content:center;min-width:52px;padding:4px 0" id="setsVal">1</div>
             <button onclick="adjustSets(-1)" class="spinner-btn" style="border-radius:0;padding:6px 16px;font-size:0.8rem">&#9660;</button>
           </div>
           <div class="setup-cell"><div class="setup-cell-label" style="font-size:0.85rem">Sets</div></div>
@@ -1545,7 +1550,7 @@
         <button class="setup-opt" onclick="selectMode(this,301)">301</button>
         <button class="setup-opt active" onclick="selectMode(this,501)">501</button>
         <button class="setup-opt" onclick="selectMode(this,701)">701</button>
-        <button class="setup-opt" onclick="selectMode(this,170)" style="flex-direction:column;line-height:1.1"><span style="font-size:0.6rem;color:var(--muted);font-family:'DM Sans',sans-serif">Vanlig</span>170</button>
+        <button class="setup-opt" onclick="selectMode(this,170)" style="flex-direction:column;line-height:1.1"><span style="font-size:0.6rem;color:var(--muted);font-family: var(--font-body)">Vanlig</span>170</button>
       </div>
 
       <!-- In-regler -->
@@ -1574,7 +1579,7 @@
       <!-- Player name inputs -->
       <div id="playerNameInputs" style="display:flex;flex-direction:column;gap:0.5rem"></div>
 
-      <button onclick="startGame()" style="width:100%;background:#ff6b47;color:white;border:none;border-radius:30px;padding:16px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer;margin-top:1rem;letter-spacing:0.02em;transition:opacity 0.2s">Starta spelet</button>
+      <button onclick="startGame()" style="width:100%;background:var(--accent);color:var(--accent-ink);border:none;border-radius:30px;padding:16px;font-family: var(--font-body);font-weight:700;font-size:1.05rem;cursor:pointer;margin-top:1rem;letter-spacing:0.02em;transition:opacity 0.2s">Starta spelet</button>
     </div>
 
     <!-- GAME SCREEN -->
@@ -1601,10 +1606,10 @@
         <div id="manualInputSection" style="display:none">
           <div style="display:flex;gap:0.5rem;align-items:center">
             <input id="manualScoreInput" type="number" min="0" max="180" placeholder="Poäng (0–180)"
-              style="flex:1;background:var(--surface2);border:2px solid var(--border);color:var(--text);padding:14px 16px;border-radius:10px;font-size:1.4rem;font-family:'Bebas Neue',sans-serif;letter-spacing:0.05em;text-align:center;outline:none"
+              style="flex:1;background:var(--surface2);border:2px solid var(--border);color:var(--text);padding:14px 16px;border-radius:10px;font-size:1.4rem;font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);letter-spacing:0.05em;text-align:center;outline:none"
               onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"
               onkeydown="if(event.key==='Enter')submitManual()" />
-            <button onclick="submitManual()" style="background:var(--accent);color:#0d0d0f;border:none;padding:14px 22px;border-radius:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:1rem;cursor:pointer">OK</button>
+            <button onclick="submitManual()" style="background:var(--accent);color:var(--accent-ink);border:none;padding:14px 22px;border-radius:10px;font-family: var(--font-body);font-weight:700;font-size:1rem;cursor:pointer">OK</button>
             <button onclick="undoScore()" title="Ångra" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:14px;border-radius:10px;cursor:pointer;font-size:1.1rem">↩</button>
           </div>
           <!-- Quick numpad for manual -->
@@ -1631,7 +1636,7 @@
           <span id="dart2" class="dart-slot">–</span>
           <span id="dart3" class="dart-slot">–</span>
           <span style="color:var(--muted);margin:0 0.3rem">=</span>
-          <span id="turnTotal" style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);min-width:40px;text-align:center">0</span>
+          <span id="turnTotal" style="font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:1.6rem;color: var(--accent-text);min-width:40px;text-align:center">0</span>
         </div>
 
         <!-- Multiplier tabs -->
@@ -1679,7 +1684,7 @@
         <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px;margin-top:4px">
           <button onclick="undoDart()" class="dart-num" style="font-size:1.1rem" title="Ångra senaste pilen">↩</button>
           <button onclick="dartInput('M',0)" class="dart-num" style="font-weight:700;color:var(--muted)">MISS</button>
-          <button onclick="submitTurn()" class="dart-num" id="btnSubmitTurn" style="background:var(--accent);color:#0d0d0f;font-weight:700;font-size:0.85rem">OK ▶</button>
+          <button onclick="submitTurn()" class="dart-num" id="btnSubmitTurn" style="background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:0.85rem">OK ▶</button>
         </div>
       </div>
       </div><!-- /perDartSection -->
@@ -1699,7 +1704,7 @@
     <!-- WIN SCREEN -->
     <div id="scorerWin" style="display:none;text-align:center;padding:2rem 0">
       <div style="font-size:3rem;margin-bottom:0.5rem">🏆</div>
-      <h2 id="winnerName" style="font-size:1.8rem;color:var(--accent);margin-bottom:0.5rem"></h2>
+      <h2 id="winnerName" style="font-size:1.8rem;color: var(--accent-text);margin-bottom:0.5rem"></h2>
       <div id="winStats" style="color:var(--muted);font-size:0.9rem;margin-bottom:1.5rem"></div>
       <button class="btn-submit" onclick="resetGame()">Spela igen</button>
     </div>
@@ -3565,8 +3570,8 @@ function buildPopup(bar) {
   const isOpen = liveOpen !== null ? liveOpen : bar.open;
   const openHtml = isOpen
     ? `<span class="popup-val green">${t('openNow')}</span>`
-    : `<span class="popup-val" style="color:#ff4757">${t('closed')}</span>`;
-  const verifiedBadge = bar.verified ? `<span style="color:var(--accent);font-size:0.72rem">${ic('check')} ${t('verified')}</span>` : '';
+    : `<span class="popup-val" style="color:var(--accent2)">${t('closed')}</span>`;
+  const verifiedBadge = bar.verified ? `<span style="color: var(--accent-text);font-size:0.72rem">${ic('check')} ${t('verified')}</span>` : '';
   return `
     <div class="popup-inner">
       <div class="popup-name">${bar.name} ${verifiedBadge}</div>
@@ -3578,8 +3583,8 @@ function buildPopup(bar) {
       <div class="popup-row"><span class="popup-label">${t('hoursLabel')}</span><span class="popup-val">${bar.hours}</span></div>
       ${bar.note ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--muted);font-style:italic">${bar.note}</div>` : ''}
       <a href="https://www.google.com/maps/dir/?api=1&destination=${bar.lat},${bar.lng}" target="_blank" rel="noopener"
-        style="display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:6px 12px;background:rgba(232,255,71,0.12);border:1px solid rgba(232,255,71,0.3);border-radius:6px;color:var(--accent);font-size:0.78rem;font-weight:600;text-decoration:none;transition:background 0.2s"
-        onmouseover="this.style.background='rgba(232,255,71,0.2)'" onmouseout="this.style.background='rgba(232,255,71,0.12)'">
+        style="display:inline-flex;align-items:center;gap:4px;margin-top:10px;padding:6px 12px;background:color-mix(in srgb, var(--accent) 12%, transparent);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);border-radius:6px;color: var(--accent-text);font-size:0.78rem;font-weight:600;text-decoration:none;transition:background 0.2s"
+        onmouseover="this.style.background='color-mix(in srgb, var(--accent) 20%, transparent)'" onmouseout="this.style.background='color-mix(in srgb, var(--accent) 12%, transparent)'">
         ${ic('route')} ${t('directions')}
       </a>
       <button class="btn-edit-popup" onclick="openEditModal(${bar.id})">${ic('edit')} ${t('suggestEdit')}</button>
@@ -3593,7 +3598,7 @@ function buildPopup(bar) {
             ${c.boards ? `<span>${ic('target')} ${c.boards} ${t('boards')}</span><br>` : ''}<span>${ic('calendar')} ${c.day} ${c.time}</span>${c.price ? ` · <span>${ic('coin')} ${c.price}</span>` : ''}
             ${c.note ? `<br><span style="font-style:italic">${c.note}</span>` : ''}
             ${c.social ? `<br><a href="${c.social.startsWith('http') ? c.social : 'https://' + c.social}" target="_blank" style="color:#4ade80;font-size:0.75rem;text-decoration:none">${ic('chat')} ${c.social}</a>` : ''}
-            ${c.web ? `<br><a href="${c.web.startsWith('http') ? c.web : 'https://' + c.web}" target="_blank" style="color:var(--accent);font-size:0.75rem;text-decoration:none">${ic('globe')} ${c.web}</a>` : ''}
+            ${c.web ? `<br><a href="${c.web.startsWith('http') ? c.web : 'https://' + c.web}" target="_blank" style="color: var(--accent-text);font-size:0.75rem;text-decoration:none">${ic('globe')} ${c.web}</a>` : ''}
             ${c.phone ? `<br><span style="color:var(--muted);font-size:0.75rem">${ic('phone')} ${c.phone}</span>` : ''}
             <br><button class="btn-edit-popup" onclick="openEditClubModal(${c.id})" style="margin-top:4px">${ic('edit')} ${t('suggestEdit')}</button>
           </div>`).join('')}
@@ -3618,7 +3623,7 @@ function buildClubPopup(club) {
       ${club.note ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--muted);font-style:italic">${club.note}</div>` : ''}
       ${(club.social || club.web || club.phone) ? `<div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.78rem">
         ${club.social ? `<a href="${club.social.startsWith('http') ? club.social : 'https://' + club.social}" target="_blank" style="color:#4ade80;text-decoration:none">${ic('chat')} ${club.social}</a>` : ''}
-        ${club.web ? `<a href="${club.web.startsWith('http') ? club.web : 'https://' + club.web}" target="_blank" style="color:var(--accent);text-decoration:none">${ic('globe')} ${club.web}</a>` : ''}
+        ${club.web ? `<a href="${club.web.startsWith('http') ? club.web : 'https://' + club.web}" target="_blank" style="color: var(--accent-text);text-decoration:none">${ic('globe')} ${club.web}</a>` : ''}
         ${club.phone ? `<a href="tel:${club.phone.replace(/\s/g,'')}" style="color:var(--muted);text-decoration:none">${ic('phone')} ${club.phone}</a>` : ''}
       </div>` : ''}
       <button class="btn-edit-popup" onclick="openEditClubModal(${club.id})">${ic('edit')} ${t('suggestEdit')}</button>
@@ -4783,14 +4788,14 @@ function formatCheckoutTags(co, size) {
   if (!co) return '';
   if (co.type === 'checkout') {
     return co.suggestion.split(' ').map(t =>
-      `<span style="background:rgba(232,255,71,0.15);color:var(--accent);border:1px solid rgba(232,255,71,0.3);border-radius:${s.br};padding:${s.pad};font-size:${s.fs};font-weight:700">${t}</span>`
+      `<span style="background:color-mix(in srgb, var(--accent) 15%, transparent);color: var(--accent-text);border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);border-radius:${s.br};padding:${s.pad};font-size:${s.fs};font-weight:700">${t}</span>`
     ).join(' ');
   }
   if (co.type === 'leave') {
     return `<span style="background:rgba(255,165,0,0.15);color:#ffa500;border:1px solid rgba(255,165,0,0.3);border-radius:${s.br};padding:${s.pad};font-size:${s.fs};font-weight:700">${co.throw}</span>`
       + `<span style="font-size:${s.fs};color:var(--muted);padding:0 2px">→</span>`
       + co.nextCheckout.split(' ').map(t =>
-        `<span style="background:rgba(232,255,71,0.1);color:var(--accent);border:1px solid rgba(232,255,71,0.2);border-radius:${s.br};padding:${s.pad};font-size:${s.fs};font-weight:700;opacity:0.7">${t}</span>`
+        `<span style="background:color-mix(in srgb, var(--accent) 10%, transparent);color: var(--accent-text);border:1px solid color-mix(in srgb, var(--accent) 20%, transparent);border-radius:${s.br};padding:${s.pad};font-size:${s.fs};font-weight:700;opacity:0.7">${t}</span>`
       ).join(' ');
   }
   return '';
@@ -4805,14 +4810,14 @@ function renderScoreboardMobile() {
     const coHtml = formatCheckoutTags(co, 'mobile');
     const avg = p.throws > 0 ? (p.totalScore / p.throws).toFixed(0) : '–';
 
-    return `<div style="flex:1;background:${isActive ? 'rgba(232,255,71,0.04)' : 'var(--surface2)'};
+    return `<div style="flex:1;background:${isActive ? 'color-mix(in srgb, var(--accent) 4%, transparent)' : 'var(--surface2)'};
       border:2px solid ${isActive ? 'var(--accent)' : 'var(--border)'};
       border-radius:10px;padding:0.4rem 0.5rem;min-width:0">
       <div style="font-size:0.68rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
         ${isActive ? '▶ ' : ''}${p.name.toUpperCase()}
       </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;color:${isActive ? 'var(--text)' : 'var(--muted)'}">${isActive ? liveScore : p.score}</div>
+        <div style="font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:2.2rem;line-height:1;color:${isActive ? 'var(--text)' : 'var(--muted)'}">${isActive ? liveScore : p.score}</div>
         <div style="text-align:right">
           ${getSetsToWin() > 1 ? `<span style="font-size:0.6rem;color:var(--muted)">S${p.sets}</span> ` : ''}
           ${bestOfLegs > 1 || scorerPlayers.length > 1 ? `<span style="font-size:0.6rem;color:var(--muted)">L${p.legs}</span>` : ''}
@@ -4837,16 +4842,16 @@ function renderScoreboardDesktop() {
     const coHtml = formatCheckoutTags(co, 'desktop');
 
     return `
-    <div style="background:${isActive ? 'rgba(232,255,71,0.04)' : 'var(--surface2)'};
+    <div style="background:${isActive ? 'color-mix(in srgb, var(--accent) 4%, transparent)' : 'var(--surface2)'};
       border:2px solid ${isActive ? 'var(--accent)' : 'var(--border)'};
       border-radius:12px;padding:1rem 1.2rem;margin-bottom:0.6rem;transition:all 0.2s">
       <div style="display:flex;justify-content:space-between;align-items:flex-start">
         <div>
           <div style="font-size:0.82rem;color:var(--muted);font-weight:600;letter-spacing:0.05em;margin-bottom:2px">
             ${isActive ? '▶ ' : ''}${p.name.toUpperCase()}
-            ${teamData && isActive ? `<span style="color:var(--accent);font-size:0.72rem;margin-left:6px">🎯 ${teamData.teams[i].players[teamData.teams[i].currentThrower]}</span>` : ''}
+            ${teamData && isActive ? `<span style="color: var(--accent-text);font-size:0.72rem;margin-left:6px">🎯 ${teamData.teams[i].players[teamData.teams[i].currentThrower]}</span>` : ''}
           </div>
-          <div style="font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:${isActive ? 'var(--text)' : 'var(--muted)'}">${isActive ? liveScore : p.score}</div>
+          <div style="font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case);font-size:3.5rem;line-height:1;color:${isActive ? 'var(--text)' : 'var(--muted)'}">${isActive ? liveScore : p.score}</div>
           ${co && isActive ? `<div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:6px">${coHtml}</div>` : ''}
         </div>
         <div style="text-align:right;min-width:70px">
@@ -4870,7 +4875,7 @@ function renderScoreboardDesktop() {
         </div>
       </div>
       ${p.highRound > 0 || p.highCheckout > 0 ? `<div style="display:flex;gap:0.8rem;margin-top:0.4rem">
-        ${p.highRound > 0 ? `<span style="font-size:0.68rem;color:var(--muted)">Best: <span style="color:var(--accent);font-weight:700">${p.highRound}</span></span>` : ''}
+        ${p.highRound > 0 ? `<span style="font-size:0.68rem;color:var(--muted)">Best: <span style="color: var(--accent-text);font-weight:700">${p.highRound}</span></span>` : ''}
         ${p.highCheckout > 0 ? `<span style="font-size:0.68rem;color:var(--muted)">Checkout: <span style="color:#4ade80;font-weight:700">${p.highCheckout}</span></span>` : ''}
       </div>` : ''}
     </div>`;
@@ -5294,6 +5299,7 @@ function playSound(type) {
     }
   } catch(e) {}
 }
+
 
 
 </script>
