@@ -1275,6 +1275,20 @@
     .filter-chip { border-radius: 8px; }
     .stats-bar { border-radius: 14px; }
     .badge { border-radius: 999px; }
+    /* Sidhuvudets knappar: nätta glaspiller */
+    .header-right { gap: 0.4rem; }
+    .header-right .btn-add { min-height: 32px; padding: 5px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;
+      background: color-mix(in srgb, var(--text) 7%, transparent) !important; color: var(--text) !important; border: 1px solid var(--glass-line) !important;
+      backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent); transition: background 0.2s; }
+    .header-right .btn-add:hover { opacity: 1; background: color-mix(in srgb, var(--text) 13%, transparent) !important; }
+    .header-right .btn-add .icon { width: 14px; height: 14px; }
+    .header-right .btn-add:not(.btn-ghost-accent):not(#langToggle) { background: color-mix(in srgb, var(--accent) 72%, transparent) !important; color: var(--accent-ink) !important; border-color: color-mix(in srgb, var(--accent-ink) 22%, transparent) !important; }
+    .header-right .btn-add:not(.btn-ghost-accent):not(#langToggle):hover { background: color-mix(in srgb, var(--accent) 90%, transparent) !important; }
+    .header-right #langToggle { padding: 4px 8px !important; }
+    .header-right .add-what { margin-left: -2px; }
+    @media (max-width: 420px) { .header-right .add-what { display: none; } }
+    :root[data-theme="light"] .header-right .btn-add.btn-ghost-accent, :root[data-theme="light"] .header-right #langToggle { background: rgba(255,255,255,.45) !important; border-color: rgba(255,255,255,.9) !important; box-shadow: 0 2px 8px rgba(20,24,30,.08); }
+    @media (max-width: 700px) { .header-right .btn-add { padding: 4px 10px; font-size: 0.72rem; min-height: 30px; } }
     /* Större kryss på popupen, lätt att träffa med tummen */
     .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font-size: 24px; line-height: 40px; color: var(--muted); }
     @media (max-width: 700px) { .leaflet-popup-content-wrapper { max-height: calc(100dvh - 150px); overflow-y: auto; } .leaflet-popup-content { margin: 14px 16px; } }
@@ -1342,7 +1356,7 @@
   </a>
   <div class="header-right">
     <button class="btn-add btn-ghost-accent" onclick="openScorer()"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="scorer">Scorer</span></button>
-    <button class="btn-add" onclick="openModal()"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="addNew">Lägg till</span></button>
+    <button class="btn-add" onclick="openModal()"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="addNew">Lägg till</span><span class="add-what" data-i18n="addWhat">Bar/Klubb</span></button>
     <button class="btn-add" id="langToggle" onclick="setLang(currentLang==='sv'?'en':'sv')" style="background:var(--surface2);color:var(--text);border:1px solid var(--border);padding:0.3rem 0.5rem;min-width:auto;line-height:1" title="Switch language" aria-label="Switch language / Byt språk"><svg id="langFlag" width="24" height="16" viewBox="0 0 60 40" style="display:block"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6"/></svg></button>
   </div>
 </header>
@@ -1816,6 +1830,7 @@ const i18n = {
     // Header
     scorer: 'Scorer',
     addNew: 'Lägg till',
+    addWhat: 'Bar/Klubb',
     // Search & filters
     searchPlaceholder: 'Sök stad eller bar…',
     filterAll: 'Alla',
@@ -1941,7 +1956,8 @@ const i18n = {
   },
   en: {
     scorer: 'Scorer',
-    addNew: 'Add place',
+    addNew: 'Add',
+    addWhat: 'Bar/Club',
     searchPlaceholder: 'Search city or bar…',
     filterAll: 'All',
     filterFree: 'Free',
