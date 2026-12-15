@@ -1289,6 +1289,15 @@
     @media (max-width: 420px) { .header-right .add-what { display: none; } }
     :root[data-theme="light"] .header-right .btn-add.btn-ghost-accent, :root[data-theme="light"] .header-right #langToggle { background: rgba(255,255,255,.45) !important; border-color: rgba(255,255,255,.9) !important; box-shadow: 0 2px 8px rgba(20,24,30,.08); }
     @media (max-width: 700px) { .header-right .btn-add { padding: 4px 10px; font-size: 0.72rem; min-height: 30px; } }
+    /* Scorern i glas: kartan skymtar suddig bakom, alla rutor halvgenomskinliga */
+    #scorerOverlay { background: color-mix(in srgb, var(--bg) 60%, transparent) !important; backdrop-filter: blur(28px) saturate(1.4); -webkit-backdrop-filter: blur(28px) saturate(1.4);
+      --surface: color-mix(in srgb, var(--text) 4%, transparent); --surface2: color-mix(in srgb, var(--text) 7%, transparent); --surface3: color-mix(in srgb, var(--text) 15%, transparent);
+      --border: var(--glass-line); --border-strong: color-mix(in srgb, var(--text) 30%, transparent); }
+    :root[data-theme="light"] #scorerOverlay { background: rgba(243,244,245,.5) !important; --surface: rgba(255,255,255,.35); --surface2: rgba(255,255,255,.5); --surface3: rgba(255,255,255,.85); --border: rgba(255,255,255,.9); --border-strong: rgba(26,28,31,.3); }
+    #scorerOverlay .mode-btn, #scorerOverlay .setup-opt, #scorerOverlay .setup-tab, #scorerOverlay .dart-num, #scorerOverlay .dart-slot { border-radius: 12px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
+    #scorerOverlay .setup-cell, #scorerOverlay .player-card { border-radius: 16px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
+    :root[data-theme="light"] #scorerOverlay .setup-cell, :root[data-theme="light"] #scorerOverlay .player-card, :root[data-theme="light"] #scorerOverlay .dart-num, :root[data-theme="light"] #scorerOverlay .setup-opt, :root[data-theme="light"] #scorerOverlay .mode-btn { box-shadow: 0 2px 8px rgba(20,24,30,.07); }
+    #scorerOverlay .mode-btn.active { background: color-mix(in srgb, var(--accent) 80%, transparent); }
     /* Större kryss på popupen, lätt att träffa med tummen */
     .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font-size: 24px; line-height: 40px; color: var(--muted); }
     @media (max-width: 700px) { .leaflet-popup-content-wrapper { max-height: calc(100dvh - 150px); overflow-y: auto; } .leaflet-popup-content { margin: 14px 16px; } }
