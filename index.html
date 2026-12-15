@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -81,17 +81,25 @@
       --accent2: #ff4757;
       --success: #4ade80;
       --success-text: #4ade80;
+      --club: #2f6f56;
+      --club-text: #9fd1b6;
+      --club-ring: #4fa37f;
       --info-text: #7dd3fc;
       --marker-ring: #efe6dc;
+      --logo-fg: #efe6dc;
+      --logo-dart: #f6f4f1;
+      --logo-acc: #b3263a;
+      --logo-dark: #6e1a26;
+      --logo-steel: #9aa3ab;
 
       /* Linjer */
       --border: rgba(255,255,255,0.08);
       --border-strong: rgba(255,255,255,0.18);
 
       /* Typografi */
-      --font-display: 'Barlow Condensed', sans-serif;
-      --font-body: 'Inter', sans-serif;
-      --display-weight: 700;
+      --font-display: 'Anton', sans-serif;
+      --font-body: 'Instrument Sans', system-ui, sans-serif;
+      --display-weight: 400;
       --display-case: uppercase;
       --fs-xs: 0.72rem;
       --fs-sm: 0.8rem;
@@ -131,7 +139,15 @@
       --accent: #6e1a26;
       --accent-ink: #ffffff;
       --accent-text: #6e1a26;
+      --logo-fg: #1a1c1f;
+      --logo-dart: #1a1c1f;
+      --logo-acc: #8e1f30;
+      --logo-dark: #4a0f18;
+      --logo-steel: #5e6a72;
       --success-text: #15803d;
+      --club: #2a6149;
+      --club-text: #245a42;
+      --club-ring: #2f7d5c;
       --info-text: #0369a1;
       --marker-ring: #ffffff;
       --border: rgba(0,0,0,0.10);
@@ -201,6 +217,7 @@
       gap: 12px;
     }
 
+    .logo-svg { height: 46px; width: auto; display: block; }
     .logo-icon {
       width: 36px;
       height: 36px;
@@ -766,41 +783,45 @@
     }
 
     /* Custom marker */
+    /* Tryckytan är 36 px, själva pricken 22 px */
+    .marker-hit { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
     .dart-marker {
-      width: 36px;
-      height: 36px;
+      width: 22px;
+      height: 22px;
+      box-sizing: border-box;
       border-radius: 50%;
       background: var(--accent);
-      border: 3px solid var(--marker-ring);
+      border: 2px solid var(--marker-ring);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
       box-shadow: var(--shadow-1);
       transition: transform 0.2s;
     }
-    .dart-marker:hover { transform: scale(1.15); }
+    .marker-bull { width: 6px; height: 6px; border-radius: 50%; background: var(--marker-ring); }
+    .marker-hit:hover .dart-marker, .marker-hit:hover .club-marker { transform: scale(1.2); }
 
     /* Bar med klubb: gul bar-markör med en ring som är halvt gul, halvt grön */
     .dart-marker.dual {
-      border: 4px solid transparent;
-      padding: 2px;
+      width: 26px; height: 26px;
+      border: 3px solid transparent;
+      padding: 1.5px;
       background:
         linear-gradient(var(--accent), var(--accent)) content-box,
         linear-gradient(var(--marker-ring), var(--marker-ring)) padding-box,
-        conic-gradient(from 225deg, var(--accent) 0 50%, var(--success) 0) border-box;
-      box-shadow: 0 0 0 1.5px var(--marker-ring), 0 4px 16px rgba(74,222,128,0.35);
+        conic-gradient(from 225deg, var(--accent) 0 50%, var(--club) 0) border-box;
+      box-shadow: 0 0 0 1px var(--marker-ring), var(--shadow-1);
     }
     .club-marker {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--success); border: 3px solid var(--marker-ring);
+      width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%;
+      background: var(--club); border: 2px solid var(--marker-ring);
       display: flex; align-items: center; justify-content: center;
-      font-size: 16px; box-shadow: 0 4px 16px rgba(74,222,128,0.4);
+      box-shadow: var(--shadow-1);
       cursor: pointer; transition: transform 0.2s;
     }
-    .club-marker:hover { transform: scale(1.15); }
-    .club-section { margin-top: 10px; padding: 8px 10px; background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); border-radius: 8px; }
-    .club-section-title { font-size: 0.75rem; font-weight: 600; color: var(--success-text); margin-bottom: 4px; }
+    .club-marker .marker-icon { width: 12px; height: 12px; }
+    .club-section { margin-top: 10px; padding: 8px 10px; background: color-mix(in srgb, var(--club) 14%, transparent); border: 1px solid color-mix(in srgb, var(--club) 40%, transparent); border-radius: 8px; }
+    .club-section-title { font-size: 0.75rem; font-weight: 600; color: var(--club-text); margin-bottom: 4px; }
     .club-entry { font-size: 0.78rem; color: var(--text); margin-top: 4px; }
     .club-entry span { color: var(--muted); }
 
@@ -812,7 +833,7 @@
     /* Club days grid */
     .club-days-grid { display: flex; flex-direction: column; gap: 4px; }
     .club-day-row { display: grid; grid-template-columns: 22px 75px 1fr; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); padding: 4px 0; }
-    .club-day-row input[type="checkbox"] { accent-color: var(--success); width: 18px; height: 18px; cursor: pointer; margin: 0; }
+    .club-day-row input[type="checkbox"] { accent-color: var(--club); width: 18px; height: 18px; cursor: pointer; margin: 0; }
     .club-day-row label { cursor: pointer; }
     .club-day-row input[type="checkbox"]:checked + label { color: var(--text); font-weight: 600; }
     .club-day-time { padding: 6px 10px; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.82rem; font-family: var(--font-body); transition: opacity 0.2s; width: 100%; box-sizing: border-box; }
@@ -826,6 +847,7 @@
     /* MOBILE */
     @media (max-width: 700px) {
       header { padding: 0 0.6rem; height: 48px; }
+      .logo-svg { height: 38px; }
       .logo-text { font-size: 1.2rem; }
       .logo-icon { width: 28px; height: 28px; }
       .logo { gap: 6px; }
@@ -1219,6 +1241,48 @@
       color: var(--text);
       background: color-mix(in srgb, var(--accent) 6%, transparent);
     }
+
+    /* GLAS: svävande halvgenomskinliga ytor ovanpå kartan */
+    :root { --glass: color-mix(in srgb, var(--surface) 52%, transparent); --glass-line: color-mix(in srgb, var(--text) 14%, transparent); --glass-fx: blur(22px) saturate(1.5); }
+    header { background: color-mix(in srgb, var(--bg) 45%, transparent); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); border-bottom-color: var(--glass-line); }
+    .sidebar { background: var(--glass); backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); }
+    .sidebar-top { border-bottom-color: var(--glass-line); }
+    .bar-card, .search-input, #citySelect { background: color-mix(in srgb, var(--text) 6%, transparent); border-color: var(--glass-line); }
+    .bar-card { border-radius: 14px; box-shadow: inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent); }
+    .filter-chip:not(.active) { background: color-mix(in srgb, var(--text) 5%, transparent); border-color: var(--glass-line); }
+    .stats-bar, .btn-theme, .leaflet-control-zoom a { background: var(--glass) !important; backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); border-color: var(--glass-line) !important; }
+    .leaflet-popup-content-wrapper { background: color-mix(in srgb, var(--surface) 62%, transparent) !important; backdrop-filter: var(--glass-fx); -webkit-backdrop-filter: var(--glass-fx); border-color: var(--glass-line) !important; border-radius: 18px !important; }
+    .leaflet-popup-tip { background: color-mix(in srgb, var(--surface) 80%, transparent) !important; }
+    @media (min-width: 701px) {
+      .app { position: relative; }
+      .map-wrap { position: absolute; inset: 0; }
+      header { border-bottom: 0; }
+      .sidebar { position: absolute; z-index: 900; left: 16px; top: 80px; bottom: 16px; border: 1px solid var(--glass-line); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+      .leaflet-left { left: 392px; }
+      .stats-bar { left: calc(50% + 188px); top: 80px; }
+      .btn-locate { top: 80px; } .btn-theme { top: 134px; }
+    }
+    .list-toggle { border-radius: 0; box-shadow: inset 0 -1px 0 var(--glass-line); }
+    .list-toggle-btn { background: none; border: 0; color: var(--muted); }
+    .list-toggle-btn.active { background: none; color: var(--text); box-shadow: inset 0 -3px 0 var(--logo-acc); }
+    .bar-card { border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--glass-line); }
+    .bar-card:hover, .bar-card.active { box-shadow: inset 0 0 0 2px var(--logo-acc); transform: none; }
+    .bar-card::before { display: none; }
+    .filter-chip { border-radius: 8px; }
+    .stats-bar { border-radius: 14px; }
+    .badge { border-radius: 999px; }
+    /* Barmarkör: liten kartnål med spetsen på adressen. Bar med klubb: samma nål med grön ytterkant */
+    .dart-marker, .dart-marker.dual { width: 20px; height: 20px; padding: 0; background: var(--accent); border: 2px solid var(--marker-ring); border-radius: 50% 50% 50% 0; transform: translateY(-12px) rotate(-45deg); box-shadow: var(--shadow-1); }
+    .dart-marker.dual { width: 22px; height: 22px; border: 3px solid var(--club-ring); box-shadow: 0 0 0 1px var(--marker-ring), var(--shadow-1); }
+    .marker-hit:hover .dart-marker { transform: translateY(-14px) rotate(-45deg) scale(1.15); }
+    /* Ljust läge: frostat glas med ljus kant och tydligare skugga */
+    :root[data-theme="light"] { --glass: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)); --glass-line: rgba(255,255,255,.85); --glass-fx: blur(18px) saturate(1.8); }
+    :root[data-theme="light"] header { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.25)); box-shadow: 0 1px 0 rgba(255,255,255,.8), 0 8px 24px rgba(20,24,30,.08); }
+    :root[data-theme="light"] .sidebar { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 18px 50px rgba(20,24,30,.22); }
+    :root[data-theme="light"] .bar-card, :root[data-theme="light"] .search-input, :root[data-theme="light"] #citySelect { background: rgba(255,255,255,.42); box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), 0 2px 8px rgba(20,24,30,.06); }
+    :root[data-theme="light"] .filter-chip:not(.active) { background: rgba(255,255,255,.4); border-color: rgba(255,255,255,.85); }
+    :root[data-theme="light"] .stats-bar, :root[data-theme="light"] .btn-theme, :root[data-theme="light"] .leaflet-control-zoom a { box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), 0 6px 20px rgba(20,24,30,.16); }
+    :root[data-theme="light"] .leaflet-popup-content-wrapper { background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.5)) !important; }
   </style>
 </head>
 <body>
@@ -1267,26 +1331,7 @@
 
 <header>
   <a href="/" class="logo" style="text-decoration:none;color:inherit;cursor:pointer" onclick="map.setView([56.9,12.8],7);closeMobileSidebar();map.closePopup();return false;">
-    <svg class="logo-icon" viewBox="-2 -6 54 50" fill="none">
-      <!-- Map pin -->
-      <path d="M16 2C8.8 2 3 7.8 3 15c0 9 13 22 13 22s13-13 13-22c0-7.2-5.8-13-13-13z" fill="none" stroke="currentColor" stroke-width="2"/>
-      <!-- Pin hole (target) -->
-      <circle cx="16" cy="15" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="16" cy="15" r="1.5" fill="currentColor"/>
-      <!-- Dart — realistic silhouette, angled 30° from top-right towards pin center -->
-      <g transform="translate(17.5,13.5) rotate(-35) scale(1.4)">
-        <!-- Tip (needle) -->
-        <polygon points="0,0 3,-0.5 3,0.5" fill="currentColor"/>
-        <!-- Barrel (thick tapered body) -->
-        <path d="M3,-1.2 L10,-1.5 L10,1.5 L3,1.2 Z" fill="currentColor"/>
-        <!-- Shaft (thin) -->
-        <rect x="10" y="-0.6" width="7" height="1.2" fill="currentColor" rx="0.3"/>
-        <!-- Flight (fins) -->
-        <path d="M17,-0.5 L22,-4.5 L22,-0.3 Z" fill="currentColor"/>
-        <path d="M17,0.5 L22,4.5 L22,0.3 Z" fill="currentColor"/>
-      </g>
-    </svg>
-    <span class="logo-text">DART<span>kartan</span></span>
+    <svg class="logo-svg" role="img" aria-label="Dartkartan" xmlns="http://www.w3.org/2000/svg" viewBox="34 16.09 772 226.51"><g fill="var(--logo-fg)" transform="translate(10.87,164.22) scale(0.0970874)"><path transform="translate(0,0)" d="M481 -980 460 -983H456Q431 -983 404.5 -1003.0Q378 -1023 378.0 -1074.0Q378 -1125 433.5 -1190.0Q489 -1255 584.0 -1309.5Q679 -1364 820.5 -1399.0Q962 -1434 1119 -1434Q1440 -1434 1620.5 -1307.5Q1801 -1181 1801 -979Q1801 -853 1745.0 -727.0Q1689 -601 1595.0 -494.5Q1501 -388 1374.0 -295.5Q1247 -203 1108 -138Q808 0 534 0Q399 0 364 -22Q351 -29 338.5 -43.5Q326 -58 319 -63Q300 -75 300.0 -114.5Q300 -154 308 -186Q338 -293 577.5 -650.5Q817 -1008 978 -1227Q989 -1242 1091 -1249Q1133 -1249 1149.0 -1243.0Q1165 -1237 1165.0 -1221.5Q1165 -1206 1113.0 -1133.5Q1061 -1061 779.0 -626.5Q497 -192 497.0 -180.0Q497 -168 585.5 -168.0Q674 -168 803.5 -205.5Q933 -243 1047.0 -304.0Q1161 -365 1265.0 -445.5Q1369 -526 1443 -610Q1605 -794 1605.0 -937.0Q1605 -1080 1474.5 -1180.0Q1344 -1280 1117 -1280Q964 -1280 828.0 -1229.0Q692 -1178 641.0 -1138.0Q590 -1098 590 -1084Q590 -1076 602 -1076L645 -1084Q654 -1084 654.0 -1080.0Q654 -1076 637.0 -1066.0Q620 -1056 609.5 -1044.5Q599 -1033 557.0 -1007.5Q515 -982 481 -980Z"/><path transform="translate(1607,0)" d="M825 -760Q901 -760 901 -708Q901 -680 888.0 -667.0Q875 -654 832.5 -580.5Q790 -507 738.5 -392.5Q687 -278 672 -197Q669 -187 669 -169Q669 -114 699.0 -114.0Q729 -114 770.0 -142.5Q811 -171 843.0 -203.5Q875 -236 905.5 -270.0Q936 -304 942.0 -309.0Q948 -314 960 -314Q979 -314 983.0 -285.0Q987 -256 987.0 -225.0Q987 -194 981 -182Q952 -125 853.5 -45.0Q755 35 674.5 35.0Q594 35 556.0 -14.0Q518 -63 518.0 -122.5Q518 -182 538 -227Q455 -119 347.5 -44.0Q240 31 172.0 31.0Q104 31 61 -10Q6 -61 6.0 -151.5Q6 -242 46.5 -333.5Q87 -425 153.0 -500.5Q219 -576 298 -638Q464 -768 604 -768Q658 -768 692.0 -750.0Q726 -732 735 -705Q759 -741 775.5 -750.5Q792 -760 825 -760ZM692 -649Q521 -649 338 -459Q273 -391 218.5 -296.0Q164 -201 164.0 -166.0Q164 -131 184 -131Q212 -131 340.0 -241.5Q468 -352 510 -404Q556 -462 692 -649Z"/><path transform="translate(2441,0)" d="M389 -545Q625 -813 791 -813Q832 -813 858.5 -788.5Q885 -764 885.0 -725.0Q885 -686 829.5 -594.5Q774 -503 727 -440Q702 -408 670.5 -408.0Q639 -408 621.5 -431.0Q604 -454 604 -485Q604 -554 678 -641L676 -643Q643 -640 512.5 -513.0Q382 -386 290.5 -285.5Q199 -185 92 -41Q61 2 39.5 2.0Q18 2 -17.5 -11.5Q-53 -25 -60.5 -31.0Q-68 -37 -68.0 -51.0Q-68 -65 -60.0 -83.5Q-52 -102 -30.5 -136.0Q-9 -170 34.5 -246.0Q78 -322 170.0 -476.0Q262 -630 280 -662Q318 -728 342 -758Q387 -815 494 -815Q518 -815 518 -785Q518 -738 431 -608Z"/><path transform="translate(3156,0)" d="M750 -1288 791 -1278Q800 -1278 807.0 -1269.0Q814 -1260 814.0 -1252.0Q814 -1244 793.0 -1209.0Q772 -1174 743.5 -1129.5Q715 -1085 713 -1081Q791 -1087 823.5 -1087.0Q856 -1087 868.0 -1082.5Q880 -1078 895.5 -1057.5Q911 -1037 924.0 -1026.5Q937 -1016 937.0 -995.0Q937 -974 911.5 -959.5Q886 -945 857 -942Q625 -919 601 -918Q520 -794 374.5 -531.5Q229 -269 220 -203Q216 -173 216 -154Q216 -115 257.0 -115.0Q298 -115 348.0 -146.5Q398 -178 440 -215Q552 -315 560 -315Q586 -315 586 -225Q586 -176 541 -137Q440 -50 371.0 -6.0Q302 38 233 38Q218 38 205 35Q125 20 87.5 -23.5Q50 -67 50.5 -141.0Q51 -215 94.5 -320.5Q138 -426 204 -545Q312 -739 420 -909L382 -904Q266 -891 247 -891H238Q209 -891 182.0 -902.5Q155 -914 155.0 -931.0Q155 -948 169.5 -964.0Q184 -980 187 -989Q194 -1011 239.5 -1038.0Q285 -1065 308.0 -1066.5Q331 -1068 352.5 -1069.0Q374 -1070 400.5 -1071.0Q427 -1072 441 -1073L531 -1077Q615 -1203 646.5 -1239.0Q678 -1275 683.0 -1278.5Q688 -1282 703 -1282Z"/><path transform="translate(3596,0)" d="M78 24 14 10Q-15 7 -34 -27Q-39 -36 -40.5 -38.0Q-42 -40 -42.0 -43.0Q-42 -46 -40.0 -51.5Q-38 -57 -34.0 -66.5Q-30 -76 -27 -86Q-6 -157 324.0 -754.0Q654 -1351 669.5 -1369.5Q685 -1388 692.5 -1396.5Q700 -1405 709.5 -1411.0Q719 -1417 723.5 -1419.0Q728 -1421 741.5 -1425.5Q755 -1430 769.5 -1435.0Q784 -1440 800.0 -1448.5Q816 -1457 822.0 -1460.5Q828 -1464 837.5 -1464.0Q847 -1464 855.5 -1455.0Q864 -1446 864 -1432V-1425Q859 -1406 603.5 -951.0Q348 -496 325 -453Q403 -484 555.0 -606.0Q707 -728 708.5 -768.0Q710 -808 736.0 -826.0Q762 -844 792.5 -844.0Q823 -844 844.5 -823.5Q866 -803 865.0 -756.5Q864 -710 813.0 -638.5Q762 -567 691 -506Q538 -376 436 -334Q517 -115 622 -115Q679 -123 762 -208Q793 -239 822.0 -270.5Q851 -302 857.5 -308.0Q864 -314 876 -314Q895 -314 899.0 -285.0Q903 -256 903.0 -225.0Q903 -194 897 -182Q868 -126 770.0 -45.5Q672 35 584 35Q521 35 484.0 11.0Q447 -13 426.0 -29.0Q405 -45 383.0 -72.5Q361 -100 346.5 -118.0Q332 -136 313.5 -168.0Q295 -200 287.0 -213.5Q279 -227 263.5 -257.5Q248 -288 246 -291Q228 -254 206.0 -211.0Q184 -168 166.0 -131.0Q148 -94 133.0 -63.5Q118 -33 108.5 -13.0Q99 7 98 8Q91 24 78 24Z"/><path transform="translate(4349,0)" d="M825 -760Q901 -760 901 -708Q901 -680 888.0 -667.0Q875 -654 832.5 -580.5Q790 -507 738.5 -392.5Q687 -278 672 -197Q669 -187 669 -169Q669 -114 699.0 -114.0Q729 -114 770.0 -142.5Q811 -171 843.0 -203.5Q875 -236 905.5 -270.0Q936 -304 942.0 -309.0Q948 -314 960 -314Q979 -314 983.0 -285.0Q987 -256 987.0 -225.0Q987 -194 981 -182Q952 -125 853.5 -45.0Q755 35 674.5 35.0Q594 35 556.0 -14.0Q518 -63 518.0 -122.5Q518 -182 538 -227Q455 -119 347.5 -44.0Q240 31 172.0 31.0Q104 31 61 -10Q6 -61 6.0 -151.5Q6 -242 46.5 -333.5Q87 -425 153.0 -500.5Q219 -576 298 -638Q464 -768 604 -768Q658 -768 692.0 -750.0Q726 -732 735 -705Q759 -741 775.5 -750.5Q792 -760 825 -760ZM692 -649Q521 -649 338 -459Q273 -391 218.5 -296.0Q164 -201 164.0 -166.0Q164 -131 184 -131Q212 -131 340.0 -241.5Q468 -352 510 -404Q556 -462 692 -649Z"/><path transform="translate(5183,0)" d="M389 -545Q625 -813 791 -813Q832 -813 858.5 -788.5Q885 -764 885.0 -725.0Q885 -686 829.5 -594.5Q774 -503 727 -440Q702 -408 670.5 -408.0Q639 -408 621.5 -431.0Q604 -454 604 -485Q604 -554 678 -641L676 -643Q643 -640 512.5 -513.0Q382 -386 290.5 -285.5Q199 -185 92 -41Q61 2 39.5 2.0Q18 2 -17.5 -11.5Q-53 -25 -60.5 -31.0Q-68 -37 -68.0 -51.0Q-68 -65 -60.0 -83.5Q-52 -102 -30.5 -136.0Q-9 -170 34.5 -246.0Q78 -322 170.0 -476.0Q262 -630 280 -662Q318 -728 342 -758Q387 -815 494 -815Q518 -815 518 -785Q518 -738 431 -608Z"/><path transform="translate(5898,0)" d="M750 -1288 791 -1278Q800 -1278 807.0 -1269.0Q814 -1260 814.0 -1252.0Q814 -1244 793.0 -1209.0Q772 -1174 743.5 -1129.5Q715 -1085 713 -1081Q791 -1087 823.5 -1087.0Q856 -1087 868.0 -1082.5Q880 -1078 895.5 -1057.5Q911 -1037 924.0 -1026.5Q937 -1016 937.0 -995.0Q937 -974 911.5 -959.5Q886 -945 857 -942Q625 -919 601 -918Q520 -794 374.5 -531.5Q229 -269 220 -203Q216 -173 216 -154Q216 -115 257.0 -115.0Q298 -115 348.0 -146.5Q398 -178 440 -215Q552 -315 560 -315Q586 -315 586 -225Q586 -176 541 -137Q440 -50 371.0 -6.0Q302 38 233 38Q218 38 205 35Q125 20 87.5 -23.5Q50 -67 50.5 -141.0Q51 -215 94.5 -320.5Q138 -426 204 -545Q312 -739 420 -909L382 -904Q266 -891 247 -891H238Q209 -891 182.0 -902.5Q155 -914 155.0 -931.0Q155 -948 169.5 -964.0Q184 -980 187 -989Q194 -1011 239.5 -1038.0Q285 -1065 308.0 -1066.5Q331 -1068 352.5 -1069.0Q374 -1070 400.5 -1071.0Q427 -1072 441 -1073L531 -1077Q615 -1203 646.5 -1239.0Q678 -1275 683.0 -1278.5Q688 -1282 703 -1282Z"/><path transform="translate(6338,0)" d="M825 -760Q901 -760 901 -708Q901 -680 888.0 -667.0Q875 -654 832.5 -580.5Q790 -507 738.5 -392.5Q687 -278 672 -197Q669 -187 669 -169Q669 -114 699.0 -114.0Q729 -114 770.0 -142.5Q811 -171 843.0 -203.5Q875 -236 905.5 -270.0Q936 -304 942.0 -309.0Q948 -314 960 -314Q979 -314 983.0 -285.0Q987 -256 987.0 -225.0Q987 -194 981 -182Q952 -125 853.5 -45.0Q755 35 674.5 35.0Q594 35 556.0 -14.0Q518 -63 518.0 -122.5Q518 -182 538 -227Q455 -119 347.5 -44.0Q240 31 172.0 31.0Q104 31 61 -10Q6 -61 6.0 -151.5Q6 -242 46.5 -333.5Q87 -425 153.0 -500.5Q219 -576 298 -638Q464 -768 604 -768Q658 -768 692.0 -750.0Q726 -732 735 -705Q759 -741 775.5 -750.5Q792 -760 825 -760ZM692 -649Q521 -649 338 -459Q273 -391 218.5 -296.0Q164 -201 164.0 -166.0Q164 -131 184 -131Q212 -131 340.0 -241.5Q468 -352 510 -404Q556 -462 692 -649Z"/><path transform="translate(7172,0)" d="M584 -154Q584 -110 644 -110Q676 -110 724.5 -142.0Q773 -174 812 -212Q916 -315 930 -315Q956 -315 956.0 -240.0Q956 -165 909 -137Q766 -8 688 20Q644 35 591.0 34.0Q538 33 486.0 -12.0Q434 -57 434.0 -121.5Q434 -186 468.0 -268.0Q502 -350 537.5 -408.5Q573 -467 625.0 -544.5Q677 -622 680 -641L678 -643Q645 -640 514.5 -513.0Q384 -386 299.0 -292.0Q214 -198 96 -41Q63 2 42.0 2.0Q21 2 -14.5 -11.5Q-50 -25 -58.0 -31.0Q-66 -37 -66.0 -49.0Q-66 -61 -59.0 -78.5Q-52 -96 -45.5 -107.5Q-39 -119 -24.0 -143.0Q-9 -167 35.5 -244.5Q80 -322 172.0 -476.0Q264 -630 282 -662Q320 -728 344 -758Q389 -815 496 -815Q520 -815 520 -785Q520 -738 433 -608L391 -545Q564 -737 683 -788Q741 -813 787.5 -813.0Q834 -813 861.5 -788.0Q889 -763 889.0 -732.5Q889 -702 868.0 -659.5Q847 -617 825.5 -583.5Q804 -550 769.0 -499.0Q734 -448 731.0 -443.5Q728 -439 715.5 -419.5Q703 -400 697.0 -391.0Q691 -382 677.0 -359.5Q663 -337 654.5 -322.0Q646 -307 633.5 -285.0Q621 -263 613.5 -247.0Q606 -231 598 -212Q584 -177 584 -154Z"/></g><path d="M40,236.6 L46.68,236.6 L53.38,236.59 L60.1,236.59 L66.85,236.57 L73.61,236.55 L80.39,236.52 L87.19,236.49 L94,236.45 L100.83,236.4 L107.67,236.35 L114.53,236.29 L121.4,236.22 L128.29,236.15 L135.18,236.07 L142.08,235.99 L148.99,235.89 L155.91,235.8 L162.84,235.69 L169.77,235.58 L176.71,235.46 L183.65,235.33 L190.6,235.2 L197.54,235.06 L204.49,234.92 L211.44,234.77 L218.39,234.61 L225.33,234.44 L232.28,234.27 L239.21,234.09 L246.15,233.91 L253.08,233.72 L260,233.52 L266.92,233.32 L273.82,233.1 L280.72,232.89 L287.61,232.66 L294.49,232.43 L301.35,232.2 L308.2,231.95 L315.04,231.7 L321.86,231.45 L328.66,231.19 L335.45,230.92 L342.22,230.64 L348.97,230.36 L355.71,230.07 L362.42,229.78 L369.11,229.48 L375.77,229.17 L382.42,228.86 L389.03,228.54 L395.63,228.22 L402.19,227.89 L408.73,227.55 L415.24,227.21 L421.72,226.86 L428.17,226.5 L434.59,226.14 L440.98,225.78 L447.33,225.4 L453.65,225.02 L459.94,224.64 L466.18,224.25 L472.4,223.85 L478.57,223.45 L484.7,223.04 L490.8,222.63 L496.85,222.21 L502.87,221.78 L508.84,221.35 L514.76,220.91 L520.65,220.47 L519.35,207.53 L513.52,208.25 L507.65,208.96 L501.72,209.66 L495.76,210.35 L489.75,211.03 L483.7,211.71 L477.61,212.37 L471.47,213.03 L465.3,213.68 L459.09,214.32 L452.84,214.95 L446.56,215.58 L440.24,216.19 L433.88,216.8 L427.5,217.4 L421.08,217.99 L414.63,218.57 L408.14,219.14 L401.63,219.7 L395.09,220.25 L388.53,220.79 L381.93,221.33 L375.32,221.85 L368.67,222.37 L362,222.88 L355.31,223.38 L348.6,223.86 L341.87,224.34 L335.12,224.81 L328.35,225.27 L321.56,225.73 L314.76,226.17 L307.94,226.6 L301.1,227.02 L294.25,227.43 L287.39,227.84 L280.52,228.23 L273.63,228.61 L266.74,228.99 L259.83,229.35 L252.92,229.7 L246,230.05 L239.08,230.38 L232.15,230.7 L225.21,231.02 L218.28,231.32 L211.34,231.61 L204.4,231.9 L197.46,232.17 L190.52,232.43 L183.58,232.68 L176.64,232.92 L169.71,233.15 L162.79,233.37 L155.86,233.58 L148.95,233.78 L142.04,233.97 L135.14,234.14 L128.25,234.31 L121.37,234.46 L114.51,234.61 L107.65,234.74 L100.81,234.86 L93.98,234.97 L87.17,235.06 L80.38,235.15 L73.6,235.22 L66.84,235.28 L60.1,235.33 L53.38,235.37 L46.68,235.39 L40,235.4 Z" fill="var(--logo-acc)"/><g transform="translate(750.09,190.99) rotate(174.29) scale(0.82)"><g transform="scale(0.351962)"><path d="M415,-16.5 Q430,-15.2 450,-15 L570,-14 L571,-15 L577,-15 L578,-14 L642,-12 L642,12 L578,14 L577,15 L571,15 L570,14 L450,15 Q430,15.2 415,16.5 Z" fill="var(--logo-dart)"/><path d="M580,-14 L592,-21.5 L604,-30 L616,-39 L628,-48 L640,-56.5 L655,-66.5 L665,-73 L670,-75 L685,-75.8 L700,-76.5 L730,-77.5 L745,-78.8 L763,-79 L772,-78.5 L781,-77 L790,-74 L796,-71.5 L802,-68.5 L808,-64 L814,-57.5 L820,-47.5 L826,-33.5 L832,-19.5 L836,-10 L839,-3.5 L841,0 L841,0 L839,3.5 L836,10 L832,19.5 L826,33.5 L820,47.5 L814,57.5 L808,64 L802,68.5 L796,71.5 L790,74 L781,77 L772,78.5 L763,79 L745,78.8 L730,77.5 L700,76.5 L685,75.8 L670,75 L665,73 L655,66.5 L640,56.5 L628,48 L616,39 L604,30 L592,21.5 L580,14 Z" fill="var(--logo-dart)"/><line x1="684" y1="0" x2="838" y2="0" stroke="var(--bg)" stroke-opacity=".22" stroke-width="2.4"/><path d="M642,-8.5 L671,-8.5 Q684,-8 684,0 Q684,8 671,8.5 L642,8.5 Z" fill="var(--logo-dark)"/><path d="M394,-19 L415,-16.5 L415,16.5 L394,19 Z" fill="var(--logo-steel)"/><rect x="168" y="-19" width="226" height="38" fill="var(--logo-acc)"/><rect x="171" y="-19" width="18" height="38" fill="var(--logo-steel)"/><rect x="171" y="-14.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="171" y="5.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="195.25" y="-19" width="18" height="38" fill="var(--logo-steel)"/><rect x="195.25" y="-14.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="195.25" y="5.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="219.5" y="-19" width="18" height="38" fill="var(--logo-steel)"/><rect x="219.5" y="-14.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="219.5" y="5.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="243.75" y="-19" width="18" height="38" fill="var(--logo-steel)"/><rect x="243.75" y="-14.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="243.75" y="5.5" width="11" height="9" rx="4.5" fill="var(--logo-acc)"/><rect x="265" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="271.5" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="271.5" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="276.2" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="276.2" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="280.9" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="280.9" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="286.5" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="293" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="293" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="297.7" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="297.7" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="302.4" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="302.4" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="308" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="314.5" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="314.5" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="319.2" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="319.2" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="323.9" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="323.9" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="329.5" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="336" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="336" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="340.7" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="340.7" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="345.4" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="345.4" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="351" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="357.5" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="357.5" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="362.2" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="362.2" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="366.9" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="366.9" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="372.5" y="-19" width="2.6" height="38" fill="var(--logo-dark)"/><rect x="379" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="379" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="383.7" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="383.7" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="388.4" y="-15.5" width="2.2" height="12" fill="var(--logo-dark)"/><rect x="388.4" y="3.5" width="2.2" height="12" fill="var(--logo-dark)"/><path d="M148,-7.5 L168,-18.5 L168,18.5 L148,7.5 Z" fill="var(--logo-steel)"/><path d="M0,0 L10,-4.2 L26,-5 L140,-6.6 L148,-7.5 L148,7.5 L140,6.6 L26,5 L10,4.2 Z" fill="var(--logo-steel)"/><rect x="58" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/><rect x="72" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/><rect x="86" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/><rect x="100" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/><rect x="114" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/><rect x="128" y="-7" width="2.2" height="14" fill="var(--bg)" fill-opacity=".3"/></g></g></svg>
   </a>
   <div class="header-right">
     <button class="btn-add btn-ghost-accent" onclick="openScorer()"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span data-i18n="scorer">Scorer</span></button>
@@ -3406,6 +3451,10 @@ let clubOnlyIds = [];
 let dualIds = [];
 let barOnlyLayer, clubOnlyLayer, dualLayer;
 let map;
+// På dator svävar sidopanelen över kartans vänstra del
+function panelPad() { return window.innerWidth > 700 ? 400 : 24; }
+// På dator ligger kartan även under sidhuvudet och statistikrutan
+function panelTop() { return window.innerWidth > 700 ? 136 : 104; }
 let darkTile, lightTile;
 let isDarkMap = true;
 
@@ -3440,13 +3489,13 @@ function initMap() {
     const hasClub = clubs.some(c => c.barId === bar.id);
     const icon = L.divIcon({
       className: '',
-      html: `<div class="dart-marker${hasClub ? ' dual' : ''}" title="${bar.name}"><svg class="marker-icon" aria-hidden="true"><use href="#i-target"/></svg></div>`,
+      html: `<div class="marker-hit" title="${bar.name}"><div class="dart-marker${hasClub ? ' dual' : ''}"><span class="marker-bull"></span></div></div>`,
       iconSize: [36, 36],
       iconAnchor: [18, 18],
-      popupAnchor: [0, -20],
+      popupAnchor: [0, -26],
     });
     const marker = L.marker([bar.lat, bar.lng], { icon });
-    marker.bindPopup(buildPopup(bar), { autoPanPaddingTopLeft: L.point(24, 104), autoPanPaddingBottomRight: L.point(24, 48), maxWidth: 320 });
+    marker.bindPopup(buildPopup(bar), { autoPanPaddingTopLeft: L.point(panelPad(), panelTop()), autoPanPaddingBottomRight: L.point(24, 48), maxWidth: 320 });
     marker.on('click', () => selectBar(bar.id));
     markers[bar.id] = marker;
     if (hasClub) { dualIds.push(bar.id); dualLayer.addLayer(marker); }
@@ -3457,13 +3506,13 @@ function initMap() {
   clubs.filter(c => c.barId === null).forEach(club => {
     const icon = L.divIcon({
       className: '',
-      html: `<div class="club-marker" title="${club.name}"><svg class="marker-icon" aria-hidden="true"><use href="#i-trophy"/></svg></div>`,
+      html: `<div class="marker-hit" title="${club.name}"><div class="club-marker"><svg class="marker-icon" aria-hidden="true"><use href="#i-trophy"/></svg></div></div>`,
       iconSize: [36, 36],
       iconAnchor: [18, 18],
       popupAnchor: [0, -20],
     });
     const marker = L.marker([club.lat, club.lng], { icon });
-    marker.bindPopup(buildClubPopup(club), { autoPanPaddingTopLeft: L.point(24, 104), autoPanPaddingBottomRight: L.point(24, 48), maxWidth: 320 });
+    marker.bindPopup(buildClubPopup(club), { autoPanPaddingTopLeft: L.point(panelPad(), panelTop()), autoPanPaddingBottomRight: L.point(24, 48), maxWidth: 320 });
     const cid = 'club-' + club.id;
     markers[cid] = marker;
     clubOnlyIds.push(cid);
@@ -3597,7 +3646,7 @@ function buildPopup(bar) {
             <strong>${c.name}</strong><br>
             ${c.boards ? `<span>${ic('target')} ${c.boards} ${t('boards')}</span><br>` : ''}<span>${ic('calendar')} ${c.day} ${c.time}</span>${c.price ? ` · <span>${ic('coin')} ${c.price}</span>` : ''}
             ${c.note ? `<br><span style="font-style:italic">${c.note}</span>` : ''}
-            ${c.social ? `<br><a href="${c.social.startsWith('http') ? c.social : 'https://' + c.social}" target="_blank" style="color:#4ade80;font-size:0.75rem;text-decoration:none">${ic('chat')} ${c.social}</a>` : ''}
+            ${c.social ? `<br><a href="${c.social.startsWith('http') ? c.social : 'https://' + c.social}" target="_blank" style="color:var(--club-text);font-size:0.75rem;text-decoration:none">${ic('chat')} ${c.social}</a>` : ''}
             ${c.web ? `<br><a href="${c.web.startsWith('http') ? c.web : 'https://' + c.web}" target="_blank" style="color: var(--accent-text);font-size:0.75rem;text-decoration:none">${ic('globe')} ${c.web}</a>` : ''}
             ${c.phone ? `<br><span style="color:var(--muted);font-size:0.75rem">${ic('phone')} ${c.phone}</span>` : ''}
             <br><button class="btn-edit-popup" onclick="openEditClubModal(${c.id})" style="margin-top:4px">${ic('edit')} ${t('suggestEdit')}</button>
@@ -3613,7 +3662,7 @@ function buildClubPopup(club) {
   const linkedBar = club.barId ? bars.find(b => b.id === club.barId) : null;
   return `
     <div class="popup-inner">
-      <div class="popup-name" style="color:var(--success-text)">${ic('trophy')} ${club.name}</div>
+      <div class="popup-name" style="color:var(--club-text)">${ic('trophy')} ${club.name}</div>
       <div class="popup-city">${ic('pin')} ${club.city}</div>
       ${linkedBar ? `<div class="popup-row"><span class="popup-label">${t('playsAt')}</span><span class="popup-val">${linkedBar.name}</span></div>` : ''}
       ${club.boards ? `<div class="popup-row"><span class="popup-label">${t('boardsLabel')}</span><span class="popup-val">${club.boards} st</span></div>` : ''}
@@ -3622,7 +3671,7 @@ function buildClubPopup(club) {
       ${club.price ? `<div class="popup-row"><span class="popup-label">${t('price')}</span><span class="popup-val yellow">${club.price}</span></div>` : ''}
       ${club.note ? `<div style="margin-top:8px;font-size:0.78rem;color:var(--muted);font-style:italic">${club.note}</div>` : ''}
       ${(club.social || club.web || club.phone) ? `<div style="margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:0.78rem">
-        ${club.social ? `<a href="${club.social.startsWith('http') ? club.social : 'https://' + club.social}" target="_blank" style="color:#4ade80;text-decoration:none">${ic('chat')} ${club.social}</a>` : ''}
+        ${club.social ? `<a href="${club.social.startsWith('http') ? club.social : 'https://' + club.social}" target="_blank" style="color:var(--club-text);text-decoration:none">${ic('chat')} ${club.social}</a>` : ''}
         ${club.web ? `<a href="${club.web.startsWith('http') ? club.web : 'https://' + club.web}" target="_blank" style="color: var(--accent-text);text-decoration:none">${ic('globe')} ${club.web}</a>` : ''}
         ${club.phone ? `<a href="tel:${club.phone.replace(/\s/g,'')}" style="color:var(--muted);text-decoration:none">${ic('phone')} ${club.phone}</a>` : ''}
       </div>` : ''}
@@ -3809,7 +3858,7 @@ function renderClubList() {
     const linkedBar = club.barId ? bars.find(b => b.id === club.barId) : null;
     return `
       <button type="button" class="bar-card" onclick="${club.barId ? `selectBar(${club.barId})` : (club.lat ? `map.setView([${club.lat},${club.lng}],13);markers['club-${club.id}'].openPopup()` : '')}">
-        <div class="bar-name" style="color:var(--success-text)">${ic('trophy')} ${club.name}</div>
+        <div class="bar-name" style="color:var(--club-text)">${ic('trophy')} ${club.name}</div>
         <div class="bar-city">${ic('pin')} ${club.city}${linkedBar ? ` · ${linkedBar.name}` : ''}</div>
         <div class="bar-meta">
           ${club.boards ? `<span class="badge boards">${ic('target')} ${club.boards} ${t('boards')}</span>` : ''}
@@ -3832,8 +3881,9 @@ function selectBar(id) {
   if (card) { card.classList.add('active'); card.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
 
   // fly map
+  map.closePopup();
+  map.once('moveend', () => markers[id].openPopup());
   map.flyTo([bar.lat, bar.lng], 14, { duration: 1 });
-  markers[id].openPopup();
 }
 
 function filterBars() {
@@ -3959,7 +4009,7 @@ function setCity(city) {
       ...bars.filter(b => b.city === city),
       ...clubs.filter(c => c.barId === null && c.city === city)
     ].filter(v => v.lat).map(v => [v.lat, v.lng]);
-    if (punkter.length) map.flyToBounds(L.latLngBounds(punkter).pad(0.4), {duration:1, maxZoom:14});
+    if (punkter.length) map.flyToBounds(L.latLngBounds(punkter).pad(0.4), {duration:1, maxZoom:14, paddingTopLeft: [panelPad(), 80]});
     else map.flyTo([59.0, 15.0], 6, {duration:1});
   } else {
     map.flyTo([59.0, 15.0], 6, {duration:1});
