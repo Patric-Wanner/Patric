@@ -57,6 +57,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -3481,8 +3484,25 @@ function initMap() {
       })
     ]);
   };
-  darkTile = esriCanvas('Dark').addTo(map);
-  lightTile = esriCanvas('Light');
+  // Vektorkarta från OpenFreeMap (nyckelfri): skarpa ortsnamn på alla skärmar. Esri är reserv om WebGL saknas.
+  const vector = (style) => L.maplibreGL({
+    style: 'https://tiles.openfreemap.org/styles/' + style,
+    attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  });
+  const canGL = (() => { try { return !!(window.maplibregl && L.maplibreGL && document.createElement('canvas').getContext('webgl2')); } catch (e) { return false; } })();
+  darkTile = (canGL ? vector('dark') : esriCanvas('Dark')).addTo(map);
+  // Svenska ortsnamn (stilen väljer annars engelska), och ljusare namn i mörkt läge där de är för svaga mot grafiten
+  const tune = (layer, dark) => {
+    const run = () => { const gl = layer.getMaplibreMap(); if (!gl) return;
+      const fix = () => gl.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => { try {
+        if (JSON.stringify(l.layout && l.layout['text-field'] || '').includes('name')) gl.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get', 'name'], ['get', 'name:latin'], ['get', 'name_en']]);
+        if (dark) { gl.setPaintProperty(l.id, 'text-color', /place|city|town|country|state/.test(l.id) ? '#d6d8dc' : '#9a9da4'); gl.setPaintProperty(l.id, 'text-halo-color', '#15171a'); }
+      } catch (e) {} });
+      if (gl.isStyleLoaded()) fix(); else gl.once('load', fix); };
+    if (layer.getMaplibreMap && layer.getMaplibreMap()) run(); else layer.once('add', () => setTimeout(run, 0));
+  };
+  lightTile = canGL ? vector('positron') : esriCanvas('Light');
+  if (canGL) { tune(darkTile, true); tune(lightTile, false); }
   L.control.zoom({ position: 'bottomleft' }).addTo(map);
 
   // Mobil: popupen centreras i kartrutan, och stängs med krysset eller ett tryck utanför
