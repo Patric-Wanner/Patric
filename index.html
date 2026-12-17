@@ -1412,6 +1412,24 @@
     #scorerOverlay .player-card.active-player { box-shadow: inset 0 0 0 2px var(--logo-acc), var(--liq-rim), 0 8px 22px rgba(0,0,0,.2) !important; }
     #scorerOverlay .player-card.winner-card { box-shadow: inset 0 0 0 2px #ffd700, var(--liq-rim), 0 8px 22px rgba(0,0,0,.2) !important; }
     @media (max-width: 700px) { #scorerGame > div:first-child { padding-right: 54px; } }
+    /* Vinstskärmen i flytande glas: ett glaskort mitt i rutan, uppgifterna som piller, knappen i vinrött glas */
+    /* Mobilreglerna tvingade fram spelet även när det var dolt, så det låg kvar bakom vinstkortet */
+    #scorerOverlay #scorerGame[style*="display: none"], #scorerOverlay #scorerGame[style*="display:none"] { display: none !important; }
+    /* Kasthistoriken hör till pågående spel: dold i inställningarna och på vinstskärmen */
+    #historyWrap { display: none; }
+    #scorerOverlay.game-active #historyWrap { display: block; }
+    #scorerOverlay:has(#scorerWin[style*="block"]) #historyWrap { display: none !important; }
+    @media (max-width: 700px) { #scorerOverlay #scorerWin { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); margin: 0; } }
+    #scorerWin { max-width: 440px; margin: 12vh auto 0; padding: 2.2rem 1.5rem 1.8rem !important; border-radius: 28px;
+      background: var(--liq-panel); backdrop-filter: blur(20px) saturate(2) brightness(1.08); -webkit-backdrop-filter: blur(20px) saturate(2) brightness(1.08);
+      box-shadow: var(--liq-rim), inset 0 0 0 1.5px color-mix(in srgb, #ffd700 45%, transparent), var(--liq-drop), 0 0 60px color-mix(in srgb, #ffd700 14%, transparent); }
+    #scorerWin > div:first-child { width: 88px; height: 88px; margin: 0 auto 1rem !important; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem !important;
+      background: var(--liq-bg); box-shadow: var(--liq-rim), 0 6px 18px rgba(0,0,0,.2); }
+    #winnerName { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); font-size: 2rem !important; letter-spacing: .02em; color: var(--text) !important; margin-bottom: 1rem !important; }
+    #winStats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 1.6rem !important; }
+    .win-chip { padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--text); background: var(--liq-bg); box-shadow: var(--liq-rim); }
+    #scorerWin .btn-submit { border-radius: 999px !important; border: 0 !important; background: var(--liq-accent) !important; color: #f6efe6 !important;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.45), inset 0 -1px 1px rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.1), 0 6px 18px rgba(0,0,0,.24) !important; }
     /* Större kryss på popupen, lätt att träffa med tummen */
     .leaflet-container a.leaflet-popup-close-button { width: 40px; height: 40px; font-size: 24px; line-height: 40px; color: var(--muted); }
     @media (max-width: 700px) { .leaflet-popup-content-wrapper { max-height: calc(100dvh - 150px); overflow-y: auto; } .leaflet-popup-content { margin: 14px 16px; } }
@@ -1881,7 +1899,7 @@
       <input id="scoreInput" type="hidden" />
 
       <!-- THROW HISTORY -->
-      <div style="margin-top:1.2rem;border-top:1px solid var(--border);padding-top:0.8rem">
+      <div id="historyWrap" style="margin-top:1.2rem;border-top:1px solid var(--border);padding-top:0.8rem">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
           <span style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em">Kasthistorik</span>
           <button type="button" id="historyToggle" onclick="toggleHistory()" style="font-size:0.72rem;color:var(--accent-text);cursor:pointer;background:none;border:none;padding:2px 4px">Visa</button>
@@ -4048,7 +4066,7 @@ function renderClubList() {
   list.innerHTML = filtered.map(club => {
     const linkedBar = club.barId ? bars.find(b => b.id === club.barId) : null;
     return `
-      <button type="button" class="bar-card" onclick="${club.barId ? `selectBar(${club.barId})` : (club.lat ? `map.setView([${club.lat},${club.lng}],13);markers['club-${club.id}'].openPopup()` : '')}">
+      <button type="button" class="bar-card" onclick="${club.barId ? `selectBar(${club.barId})` : (club.lat ? `selectClub(${club.id})` : '')}">
         <div class="bar-name" style="color:var(--club-text)">${ic('trophy')} ${club.name}</div>
         <div class="bar-city">${ic('pin')} ${club.city}${linkedBar ? ` · ${linkedBar.name}` : ''}</div>
         <div class="bar-meta">
@@ -4074,13 +4092,24 @@ function selectBar(id) {
   // fly map
   map.closePopup();
   if (window.innerWidth <= 700) {
-    // Mobil: hoppa direkt så att popupen kommer utan väntan
+    // Mobil: stäng listan (den täcker kartan) och hoppa direkt så att popupen kommer utan väntan
+    closeMobileSidebar();
     map.setView([bar.lat, bar.lng], 14, { animate: false });
     markers[id].openPopup();
   } else {
     map.once('moveend', () => markers[id].openPopup());
     map.flyTo([bar.lat, bar.lng], 14, { duration: 0.5 });
   }
+}
+
+// Klubb utan egen bar: visa klubbens markör och popup
+function selectClub(id) {
+  const club = clubs.find(c => c.id === id), m = markers['club-' + id];
+  if (!club || !m) return;
+  map.closePopup();
+  if (window.innerWidth <= 700) closeMobileSidebar();
+  map.setView([club.lat, club.lng], 13, { animate: false });
+  m.openPopup();
 }
 
 function filterBars() {
@@ -5392,7 +5421,7 @@ function undoScore() {
 function showWin(p) {
   document.getElementById('scorerGame').style.display = 'none';
   document.getElementById('scorerWin').style.display = 'block';
-  document.getElementById('winnerName').textContent = `${p.name} vinner! 🏆`;
+  document.getElementById('winnerName').textContent = `${p.name} vinner!`;
   const avg = p.throws > 0 ? (p.totalScore / p.throws).toFixed(1) : '–';
   let statsText = `${scorerMode}`;
   if (firstToSets > 1) statsText += ` · ${p.sets} sets`;
@@ -5402,7 +5431,9 @@ function showWin(p) {
   if (inRule !== 'rakt') rules.push(inRule === 'dubbel' ? 'Dubbel in' : 'Trippel in');
   if (outRule !== 'enkel') rules.push(outRule === 'dubbel' ? 'Dubbel ut' : 'Trippel ut');
   if (rules.length) statsText += ` · ${rules.join(', ')}`;
-  document.getElementById('winStats').textContent = statsText;
+  // Varje uppgift som ett eget glaspiller
+  const ws = document.getElementById('winStats'); ws.textContent = '';
+  statsText.split(' · ').forEach(t => { const s = document.createElement('span'); s.className = 'win-chip'; s.textContent = t; ws.appendChild(s); });
 }
 
 function resetGame() {
